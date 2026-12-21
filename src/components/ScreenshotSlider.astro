@@ -1,20 +1,21 @@
 ---
 import { Image } from "astro:assets";
-import type { Screenshot } from "../data/screenshots";
+import type { ProjectImage } from "../lib/projectImages";
 import styles from "./ScreenshotSlider.module.css";
 
 interface Props {
-    screenshots: Screenshot[];
+    name: string;
+    images: ProjectImage[];
 }
 
-const { screenshots } = Astro.props;
+const { name, images } = Astro.props;
 ---
 
-<section class={styles.slider} aria-label="앱 화면" data-slider>
+<section class={styles.slider} aria-label={`${name} 화면`} data-slider>
     <ul class={styles.track} tabindex="0" data-track>
-        {screenshots.map((screenshot, index) => (
+        {images.map(({ image, order }, index) => (
             <li class={styles.slide} aria-current={index === 0 ? "true" : undefined} data-slide>
-                <Image class={styles.image} src={screenshot.image} alt={screenshot.alt} />
+                <Image class={styles.image} src={image} alt={`${name} 화면 ${order}`} />
             </li>
         ))}
     </ul>
