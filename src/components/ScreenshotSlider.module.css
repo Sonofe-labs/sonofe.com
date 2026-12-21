@@ -1,11 +1,13 @@
 .slider {
+    --gap-between: 16px;
+
     position: relative;
     margin-bottom: 72px;
 }
 
 .track {
     display: flex;
-    gap: 16px;
+    gap: var(--gap-between);
     margin: 0;
     padding: 0;
     overflow-x: auto;
@@ -16,13 +18,14 @@
 }
 
 .slide {
-    flex: 0 0 auto;
-    scroll-snap-align: start;
+    flex: 0 0 max(280px, (100% - var(--gap-between) * 2) / 3);
+    scroll-snap-align: center;
 }
 
 .image {
-    width: 320px;
-    height: 200px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
     border: 2px solid var(--line);
     border-radius: var(--radius);
     object-fit: cover;

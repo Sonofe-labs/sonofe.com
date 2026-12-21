@@ -38,7 +38,10 @@ const { screenshots } = Astro.props;
 
         const getPositions = () => {
             const end = track.scrollWidth - track.clientWidth;
-            return slides.map((slide) => Math.min(slide.offsetLeft - slides[0].offsetLeft, end));
+            return slides.map((slide) => {
+                const center = slide.offsetLeft - slides[0].offsetLeft + slide.offsetWidth / 2;
+                return Math.min(Math.max(center - track.clientWidth / 2, 0), end);
+            });
         };
 
         const select = (index: number) => {
