@@ -10,6 +10,35 @@
     --page: 960px;
     --gap: 24px;
     --radius: 12px;
+    --space-page: 64px;
+    --space-section: 72px;
+    --space-block: 40px;
+    --text-title: 48px;
+    --text-heading: 22px;
+    --text-lead: 18px;
+    --text-small: 14px;
+}
+
+@media (max-width: 1023px) {
+    :root {
+        --space-page: 48px;
+        --space-section: 56px;
+        --space-block: 32px;
+        --text-title: 40px;
+        --text-heading: 20px;
+        --text-lead: 17px;
+    }
+}
+
+@media (max-width: 639px) {
+    :root {
+        --gap: 20px;
+        --space-page: 32px;
+        --space-section: 48px;
+        --space-block: 28px;
+        --text-title: 32px;
+        --text-lead: 16px;
+    }
 }
 
 *,
@@ -36,7 +65,7 @@ main {
     width: 100%;
     max-width: calc(var(--page) + var(--gap) * 2);
     margin: 0 auto;
-    padding: 64px var(--gap);
+    padding: var(--space-page) var(--gap);
 }
 
 h1,
@@ -49,6 +78,7 @@ h3 {
 
 p {
     margin: 0;
+    text-wrap: pretty;
 }
 
 a {

@@ -2,7 +2,7 @@
     --gap-between: 16px;
 
     position: relative;
-    margin-bottom: 72px;
+    margin-bottom: var(--space-section);
 }
 
 .track {

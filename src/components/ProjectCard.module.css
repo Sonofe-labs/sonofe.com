@@ -3,7 +3,7 @@
     gap: 16px;
     align-items: center;
     justify-content: space-between;
-    padding: 24px;
+    padding: var(--gap);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--night-soft);
@@ -23,5 +23,5 @@
 .status {
     flex-shrink: 0;
     color: var(--sun);
-    font-size: 14px;
+    font-size: var(--text-small);
 }

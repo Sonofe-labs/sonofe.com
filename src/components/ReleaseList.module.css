@@ -5,13 +5,13 @@
 }
 
 .item {
-    padding: 24px 0;
+    padding: var(--gap) 0;
     border-top: 1px solid var(--line);
 }
 
 .date {
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--text-small);
 }
 
 .notes {

@@ -1,5 +1,5 @@
 .intro {
-    margin-bottom: 72px;
+    margin-bottom: var(--space-section);
 }
 
 .logo {
@@ -8,17 +8,17 @@
 }
 
 .title {
-    font-size: 48px;
+    font-size: var(--text-title);
 }
 
 .tagline {
     margin-top: 8px;
     color: var(--muted);
-    font-size: 18px;
+    font-size: var(--text-lead);
 }
 
 .sectionTitle {
-    font-size: 22px;
+    font-size: var(--text-heading);
 }
 
 .projects {

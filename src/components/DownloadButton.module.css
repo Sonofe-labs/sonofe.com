@@ -28,5 +28,16 @@
 
 .info {
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--text-small);
+}
+
+@media (max-width: 639px) {
+    .download {
+        width: 100%;
+    }
+
+    .button {
+        width: 100%;
+        text-align: center;
+    }
 }
