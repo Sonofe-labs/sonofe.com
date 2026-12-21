@@ -31,7 +31,12 @@ function toRelease(release: GitHubRelease): Release {
     };
 }
 
+let loadedReleases: Release[] | null = null;
+
 export async function getReleases(): Promise<Release[]> {
+    if (loadedReleases) {
+        return loadedReleases;
+    }
     const token = import.meta.env.GITHUB_TOKEN;
     const response = await fetch(RELEASES_URL, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -44,5 +49,6 @@ export async function getReleases(): Promise<Release[]> {
         throw new Error(`릴리스를 불러오지 못했습니다: ${response.status}`);
     }
     const releases = (await response.json()) as GitHubRelease[];
-    return releases.filter((release) => !release.draft && !release.prerelease).map(toRelease);
+    loadedReleases = releases.filter((release) => !release.draft && !release.prerelease).map(toRelease);
+    return loadedReleases;
 }
