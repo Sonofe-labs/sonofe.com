@@ -1,0 +1,23 @@
+.download {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+.button {
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    background: var(--sun);
+    color: var(--night);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.button:hover {
+    background: var(--text);
+}
+
+.info {
+    color: var(--muted);
+}

@@ -1,0 +1,27 @@
+---
+import type { Release } from "../lib/releases";
+import styles from "./ReleaseList.module.css";
+
+interface Props {
+    releases: Release[];
+}
+
+const { releases } = Astro.props;
+const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "Asia/Seoul" });
+---
+
+{releases.length > 0 ? (
+    <ol class={styles.list}>
+        {releases.map((release) => (
+            <li class={styles.item}>
+                <h3>{release.title}</h3>
+                <time class={styles.date} datetime={release.publishedAt.toISOString()}>
+                    {dateFormat.format(release.publishedAt)}
+                </time>
+                <p class={styles.notes}>{release.notes}</p>
+            </li>
+        ))}
+    </ol>
+) : (
+    <p class={styles.empty}>아직 올라온 업데이트가 없어요.</p>
+)}

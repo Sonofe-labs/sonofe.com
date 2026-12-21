@@ -1,0 +1,24 @@
+---
+import type { Release } from "../lib/releases";
+import styles from "./DownloadButton.module.css";
+
+interface Props {
+    release?: Release;
+}
+
+const { release } = Astro.props;
+const installer = release?.installer;
+---
+
+{installer ? (
+    <div class={styles.download}>
+        <a class={styles.button} href={installer.url}>
+            Windows용 다운로드
+        </a>
+        <span class={styles.info}>
+            {release.version} · {installer.sizeMb}MB
+        </span>
+    </div>
+) : (
+    <p class={styles.info}>첫 버전을 준비하고 있어요.</p>
+)}
