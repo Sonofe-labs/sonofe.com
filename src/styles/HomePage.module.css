@@ -1,0 +1,30 @@
+.intro {
+    margin-bottom: 72px;
+}
+
+.logo {
+    margin-bottom: 24px;
+    border-radius: 50%;
+}
+
+.title {
+    font-size: 48px;
+}
+
+.tagline {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.sectionTitle {
+    font-size: 22px;
+}
+
+.projects {
+    display: grid;
+    gap: 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
