@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import type { Screenshot } from "../data/screenshots";
+import styles from "./ScreenshotSlider.module.css";
+
+interface Props {
+    screenshots: Screenshot[];
+}
+
+const { screenshots } = Astro.props;
+---
+
+<section class={styles.slider} aria-label="앱 화면" data-slider>
+    <ul class={styles.track} tabindex="0" data-track>
+        {screenshots.map((screenshot) => (
+            <li class={styles.slide}>
+                <Image class={styles.image} src={screenshot.image} alt={screenshot.alt} />
+            </li>
+        ))}
+    </ul>
+    <button class={`${styles.arrow} ${styles.previous}`} type="button" aria-label="이전 화면" data-previous>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M15 5 8 12l7 7"></path>
+        </svg>
+    </button>
+    <button class={`${styles.arrow} ${styles.next}`} type="button" aria-label="다음 화면" data-next>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="m9 5 7 7-7 7"></path>
+        </svg>
+    </button>
+</section>
+
+<script>
+    for (const slider of document.querySelectorAll<HTMLElement>("[data-slider]")) {
+        const track = slider.querySelector<HTMLElement>("[data-track]")!;
+        const previous = slider.querySelector<HTMLButtonElement>("[data-previous]")!;
+        const next = slider.querySelector<HTMLButtonElement>("[data-next]")!;
+
+        const updateArrows = () => {
+            previous.disabled = track.scrollLeft <= 1;
+            next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+        };
+
+        const move = (direction: number) => track.scrollBy({ left: direction * track.clientWidth });
+
+        previous.addEventListener("click", () => move(-1));
+        next.addEventListener("click", () => move(1));
+        track.addEventListener("scroll", updateArrows, { passive: true });
+        new ResizeObserver(updateArrows).observe(track);
+        updateArrows();
+    }
+</script>
