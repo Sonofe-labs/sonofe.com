@@ -7,15 +7,23 @@
 
 .button {
     padding: 12px 24px;
+    border: none;
     border-radius: var(--radius);
     background: var(--sun);
     color: var(--night);
+    font: inherit;
     font-weight: 700;
     text-decoration: none;
 }
 
-.button:hover {
+.button:hover:not(:disabled) {
     background: var(--text);
+}
+
+.button:disabled {
+    background: var(--line);
+    color: var(--muted);
+    cursor: not-allowed;
 }
 
 .info {
