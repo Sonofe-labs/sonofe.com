@@ -1,0 +1,27 @@
+.card {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--gap);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--night-soft);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.card:hover {
+    border-color: var(--sun);
+}
+
+.summary {
+    margin-top: 4px;
+    color: var(--muted);
+}
+
+.status {
+    flex-shrink: 0;
+    color: var(--sun);
+    font-size: var(--text-small);
+}

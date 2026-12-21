@@ -1,0 +1,24 @@
+.list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.item {
+    padding: var(--gap) 0;
+    border-top: 1px solid var(--line);
+}
+
+.date {
+    color: var(--muted);
+    font-size: var(--text-small);
+}
+
+.notes {
+    margin-top: 12px;
+    white-space: pre-line;
+}
+
+.empty {
+    color: var(--muted);
+}

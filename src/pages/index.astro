@@ -1,15 +1,26 @@
 ---
+import Logo from "../assets/logo.svg";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import styles from "../styles/HomePage.module.css";
 ---
 
-<html lang="ko">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Sonofe</title>
-	</head>
-	<body>
-		<h1>Sonofe</h1>
-	</body>
-</html>
+<BaseLayout>
+    <section class={styles.intro}>
+        <Logo class={styles.logo} width={96} height={96} aria-hidden="true" />
+        <h1 class={styles.title}>Sonofe</h1>
+        <p class={styles.tagline}>행복한 꿈을 만들어갑니다.</p>
+    </section>
+
+    <section>
+        <h2 class={styles.sectionTitle}>프로젝트</h2>
+        <ul class={styles.projects}>
+            {projects.map((project) => (
+                <li>
+                    <ProjectCard project={project} />
+                </li>
+            ))}
+        </ul>
+    </section>
+</BaseLayout>

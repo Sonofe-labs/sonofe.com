@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import type { ProjectImage } from "../lib/projectImages";
+import styles from "./ScreenshotSlider.module.css";
+
+interface Props {
+    name: string;
+    images: ProjectImage[];
+}
+
+const { name, images } = Astro.props;
+---
+
+<section class={styles.slider} aria-label={`${name} 화면`} data-slider>
+    <ul class={styles.track} tabindex="0" data-track>
+        {images.map(({ image, order }, index) => (
+            <li class={styles.slide} aria-current={index === 0 ? "true" : undefined} data-slide>
+                <Image class={styles.image} src={image} alt={`${name} 화면 ${order}`} />
+            </li>
+        ))}
+    </ul>
+    <button class={`${styles.arrow} ${styles.previous}`} type="button" aria-label="이전 화면" data-previous>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M15 5 8 12l7 7"></path>
+        </svg>
+    </button>
+    <button class={`${styles.arrow} ${styles.next}`} type="button" aria-label="다음 화면" data-next>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="m9 5 7 7-7 7"></path>
+        </svg>
+    </button>
+</section>
+
+<script>
+    for (const slider of document.querySelectorAll<HTMLElement>("[data-slider]")) {
+        const track = slider.querySelector<HTMLElement>("[data-track]")!;
+        const slides = [...slider.querySelectorAll<HTMLElement>("[data-slide]")];
+        let current = 0;
+
+        const getPositions = () => {
+            const end = track.scrollWidth - track.clientWidth;
+            return slides.map((slide) => {
+                const center = slide.offsetLeft - slides[0].offsetLeft + slide.offsetWidth / 2;
+                return Math.min(Math.max(center - track.clientWidth / 2, 0), end);
+            });
+        };
+
+        const select = (index: number) => {
+            slides[current].removeAttribute("aria-current");
+            current = index;
+            slides[current].setAttribute("aria-current", "true");
+        };
+
+        const move = (direction: number) => {
+            select((current + direction + slides.length) % slides.length);
+            track.scrollTo({ left: getPositions()[current] });
+        };
+
+        const selectNearest = () => {
+            const distances = getPositions().map((position) => Math.abs(position - track.scrollLeft));
+            const nearest = Math.min(...distances);
+            if (distances[current] > nearest + 1) {
+                select(distances.indexOf(nearest));
+            }
+        };
+
+        slider.querySelector("[data-previous]")!.addEventListener("click", () => move(-1));
+        slider.querySelector("[data-next]")!.addEventListener("click", () => move(1));
+        track.addEventListener("scrollend", selectNearest);
+    }
+</script>

@@ -1,0 +1,84 @@
+.slider {
+    --gap-between: 16px;
+
+    position: relative;
+    margin-bottom: var(--space-section);
+}
+
+.track {
+    display: flex;
+    gap: var(--gap-between);
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.slide {
+    flex: 0 0 max(280px, (100% - var(--gap-between) * 2) / 3);
+    scroll-snap-align: center;
+}
+
+.image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    object-fit: cover;
+}
+
+.slide[aria-current] .image {
+    border-color: var(--sun);
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--night);
+    color: var(--text);
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.arrow:hover {
+    color: var(--sun);
+}
+
+.arrow path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.previous {
+    left: 16px;
+}
+
+.next {
+    right: 16px;
+}
+
+@media (max-width: 639px) {
+    .slide {
+        flex-basis: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track {
+        scroll-behavior: auto;
+    }
+}

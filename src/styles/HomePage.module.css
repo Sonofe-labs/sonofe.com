@@ -1,0 +1,30 @@
+.intro {
+    margin-bottom: var(--space-section);
+}
+
+.logo {
+    margin-bottom: 24px;
+    border-radius: 50%;
+}
+
+.title {
+    font-size: var(--text-title);
+}
+
+.tagline {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: var(--text-lead);
+}
+
+.sectionTitle {
+    font-size: var(--text-heading);
+}
+
+.projects {
+    display: grid;
+    gap: 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
