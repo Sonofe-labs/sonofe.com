@@ -23,9 +23,13 @@
 .image {
     width: 320px;
     height: 200px;
-    border: 1px solid var(--line);
+    border: 2px solid var(--line);
     border-radius: var(--radius);
     object-fit: cover;
+}
+
+.slide[aria-current] .image {
+    border-color: var(--sun);
 }
 
 .arrow {
@@ -46,10 +50,6 @@
 
 .arrow:hover {
     color: var(--sun);
-}
-
-.arrow:disabled {
-    visibility: hidden;
 }
 
 .arrow path {

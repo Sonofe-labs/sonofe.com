@@ -12,8 +12,8 @@ const { screenshots } = Astro.props;
 
 <section class={styles.slider} aria-label="앱 화면" data-slider>
     <ul class={styles.track} tabindex="0" data-track>
-        {screenshots.map((screenshot) => (
-            <li class={styles.slide}>
+        {screenshots.map((screenshot, index) => (
+            <li class={styles.slide} aria-current={index === 0 ? "true" : undefined} data-slide>
                 <Image class={styles.image} src={screenshot.image} alt={screenshot.alt} />
             </li>
         ))}
@@ -33,20 +33,35 @@ const { screenshots } = Astro.props;
 <script>
     for (const slider of document.querySelectorAll<HTMLElement>("[data-slider]")) {
         const track = slider.querySelector<HTMLElement>("[data-track]")!;
-        const previous = slider.querySelector<HTMLButtonElement>("[data-previous]")!;
-        const next = slider.querySelector<HTMLButtonElement>("[data-next]")!;
+        const slides = [...slider.querySelectorAll<HTMLElement>("[data-slide]")];
+        let current = 0;
 
-        const updateArrows = () => {
-            previous.disabled = track.scrollLeft <= 1;
-            next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+        const getPositions = () => {
+            const end = track.scrollWidth - track.clientWidth;
+            return slides.map((slide) => Math.min(slide.offsetLeft - slides[0].offsetLeft, end));
         };
 
-        const move = (direction: number) => track.scrollBy({ left: direction * track.clientWidth });
+        const select = (index: number) => {
+            slides[current].removeAttribute("aria-current");
+            current = index;
+            slides[current].setAttribute("aria-current", "true");
+        };
 
-        previous.addEventListener("click", () => move(-1));
-        next.addEventListener("click", () => move(1));
-        track.addEventListener("scroll", updateArrows, { passive: true });
-        new ResizeObserver(updateArrows).observe(track);
-        updateArrows();
+        const move = (direction: number) => {
+            select((current + direction + slides.length) % slides.length);
+            track.scrollTo({ left: getPositions()[current] });
+        };
+
+        const selectNearest = () => {
+            const distances = getPositions().map((position) => Math.abs(position - track.scrollLeft));
+            const nearest = Math.min(...distances);
+            if (distances[current] > nearest + 1) {
+                select(distances.indexOf(nearest));
+            }
+        };
+
+        slider.querySelector("[data-previous]")!.addEventListener("click", () => move(-1));
+        slider.querySelector("[data-next]")!.addEventListener("click", () => move(1));
+        track.addEventListener("scrollend", selectNearest);
     }
 </script>
