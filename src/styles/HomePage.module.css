@@ -1,30 +1,197 @@
+/* ---------- 첫 화면(노을) ---------- */
+/* 해가 지는 바다가 배경입니다. 하늘은 수평선에서 끝나고, 바다는 아래로 갈수록 깊어져 다음 구간의 시작 색(--sea-deep)으로 끝납니다. */
 .intro {
-    margin-bottom: var(--space-section);
+    --sea-h: clamp(170px, 30vh, 300px);
+    --sun-x: 72%;
+
+    overflow: hidden;
+    background: linear-gradient(
+        180deg,
+        var(--paper) 0%,
+        var(--dawn-3) 16%,
+        var(--dawn-2) 52%,
+        #f8c9bd calc(100% - var(--sea-h)),
+        var(--sea-deep) 100%
+    );
 }
 
-.logo {
-    margin-bottom: 24px;
+/* 글자와 버튼은 해·바다보다 위에 놓습니다 */
+.introBody {
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 24px;
+    padding-bottom: calc(var(--sea-h) + 48px);
+}
+
+.shore {
+    position: absolute;
+    inset: auto 0 0;
+    pointer-events: none;
+    height: var(--sea-h);
+}
+
+/* 해의 가로 위치는 --sun-x 하나로 바꿉니다(물에 비친 빛은 index.astro의 cx와 맞춥니다) */
+.sun {
+    position: absolute;
+    bottom: 100%;
+    left: var(--sun-x);
+    width: clamp(120px, 16vw, 220px);
+    aspect-ratio: 1;
     border-radius: 50%;
+    background: linear-gradient(180deg, #ffe6bd, #f9a873);
+    box-shadow:
+        0 0 0 14px rgba(255, 214, 170, 0.3),
+        0 0 120px 46px rgba(255, 188, 140, 0.65);
+    transform: translate(-50%, 42%);
+}
+
+.sea {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--sea-top) 0%, var(--sea-deep) 100%);
+}
+
+/* 물결은 아래로 갈수록 잦아들어 다음 구간과 경계선 없이 이어집니다 */
+.sea canvas {
+    -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 96%);
+    mask-image: linear-gradient(180deg, #000 30%, transparent 96%);
+}
+
+.eyebrow {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    height: 34px;
+    padding: 0 14px 0 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    width: 18px;
+    height: 18px;
+    background: var(--coral);
+    content: "";
+    -webkit-mask: var(--butterfly) center / contain no-repeat;
+    mask: var(--butterfly) center / contain no-repeat;
+}
+
+.eyebrow span {
+    line-height: 1;
+    text-box: trim-both cap alphabetic;
 }
 
 .title {
-    font-size: var(--text-title);
+    margin-top: 22px;
+    padding-bottom: 0.08em;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-family: var(--display);
+    font-size: clamp(60px, 12.5vw, 168px);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.95;
 }
 
-.tagline {
-    margin-top: 8px;
+.meaning {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 6px;
     color: var(--muted);
-    font-size: var(--text-lead);
+    font-size: 15px;
+    font-weight: 600;
 }
 
-.sectionTitle {
-    font-size: var(--text-heading);
+.meaning::before {
+    width: 36px;
+    height: 1.5px;
+    background: var(--coral);
+    content: "";
+}
+
+.lead {
+    margin-top: 30px;
+    font-size: clamp(20px, 2.1vw, 25px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.45;
+    text-wrap: balance;
+}
+
+.sub {
+    max-width: 460px;
+    margin-top: 10px;
+    color: var(--muted);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 34px;
+}
+
+.scrollHint {
+    position: absolute;
+    z-index: 1;
+    bottom: 22px;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    color: var(--on-dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    transform: translateX(-50%);
+}
+
+.scrollHint::after {
+    width: 1.5px;
+    height: 26px;
+    background: linear-gradient(var(--gold), transparent);
+    content: "";
+}
+
+/* ---------- 프로젝트(어두워지는 하늘) ---------- */
+/* 별은 밤이 된 아래쪽에만 뜹니다 */
+.stars {
+    inset: auto 0 0;
+    height: 55%;
 }
 
 .projects {
     display: grid;
-    gap: 16px;
-    margin: 16px 0 0;
+    gap: 12px;
+    margin: 0;
     padding: 0;
     list-style: none;
+}
+
+@media (max-width: 960px) {
+    .intro {
+        --sea-h: clamp(150px, 24vh, 220px);
+    }
+
+    .introBody {
+        padding-top: 40px;
+    }
+
+    .scrollHint {
+        display: none;
+    }
 }

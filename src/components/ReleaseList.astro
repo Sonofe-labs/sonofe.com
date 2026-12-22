@@ -6,22 +6,114 @@ interface Props {
     releases: Release[];
 }
 
+/** 이전 업데이트를 펼쳤을 때 한 쪽에 보여 줄 개수 */
+const PAGE_SIZE = 5;
+
 const { releases } = Astro.props;
+const [latest, ...older] = releases;
+const pageCount = Math.ceil(older.length / PAGE_SIZE);
 const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "Asia/Seoul" });
 ---
 
-{releases.length > 0 ? (
-    <ol class={styles.list}>
-        {releases.map((release) => (
-            <li class={styles.item}>
-                <h3>{release.title}</h3>
-                <time class={styles.date} datetime={release.publishedAt.toISOString()}>
-                    {dateFormat.format(release.publishedAt)}
+{latest ? (
+    <>
+        <article class={styles.item}>
+            <div class={styles.head}>
+                <h3>{latest.title}</h3>
+                <span class={styles.badge}>최신</span>
+                <time class={styles.date} datetime={latest.publishedAt.toISOString()}>
+                    {dateFormat.format(latest.publishedAt)}
                 </time>
-                <p class={styles.notes}>{release.notes}</p>
-            </li>
-        ))}
-    </ol>
+            </div>
+            {latest.notes && <p class={styles.notes}>{latest.notes}</p>}
+        </article>
+
+        {older.length > 0 && (
+            <details class={styles.older} data-releases>
+                <summary class={styles.toggle}>
+                    <span>
+                        이전 업데이트 <b>{older.length}</b>
+                    </span>
+                    <span class={styles.chevron} aria-hidden="true">
+                        <svg viewBox="0 0 14 14">
+                            <path d="M2.5 5 7 9.5 11.5 5" />
+                        </svg>
+                    </span>
+                </summary>
+                <ol class={styles.list}>
+                    {older.map((release, index) => (
+                        <li class={styles.item} data-page={Math.floor(index / PAGE_SIZE)}>
+                            <div class={styles.head}>
+                                <h3>{release.title}</h3>
+                                <time class={styles.date} datetime={release.publishedAt.toISOString()}>
+                                    {dateFormat.format(release.publishedAt)}
+                                </time>
+                            </div>
+                            {release.notes && <p class={styles.notes}>{release.notes}</p>}
+                        </li>
+                    ))}
+                </ol>
+                {pageCount > 1 && (
+                    <nav class={styles.pages} aria-label="이전 업데이트 쪽 이동">
+                        <button class={styles.page} type="button" aria-label="이전 쪽" data-step="-1">
+                            <svg viewBox="0 0 14 14" aria-hidden="true">
+                                <path d="M9 2.5 4.5 7 9 11.5" />
+                            </svg>
+                        </button>
+                        {Array.from({ length: pageCount }, (_, page) => (
+                            <button class={styles.page} type="button" data-go={page}>
+                                {page + 1}
+                            </button>
+                        ))}
+                        <button class={styles.page} type="button" aria-label="다음 쪽" data-step="1">
+                            <svg viewBox="0 0 14 14" aria-hidden="true">
+                                <path d="M5 2.5 9.5 7 5 11.5" />
+                            </svg>
+                        </button>
+                    </nav>
+                )}
+            </details>
+        )}
+    </>
 ) : (
     <p class={styles.empty}>아직 올라온 업데이트가 없어요.</p>
 )}
+
+<script>
+    // 이전 업데이트의 쪽 이동. 스크립트가 꺼져 있으면 펼쳤을 때 전부 보입니다.
+    for (const root of document.querySelectorAll<HTMLElement>("[data-releases]")) {
+        const items = [...root.querySelectorAll<HTMLElement>("[data-page]")];
+        const numbers = [...root.querySelectorAll<HTMLButtonElement>("[data-go]")];
+        const steps = [...root.querySelectorAll<HTMLButtonElement>("[data-step]")];
+        const last = numbers.length - 1;
+        let current = 0;
+
+        const show = (page: number) => {
+            current = Math.min(Math.max(page, 0), Math.max(last, 0));
+            for (const item of items) {
+                item.hidden = Number(item.dataset.page) !== current;
+            }
+            for (const button of numbers) {
+                if (Number(button.dataset.go) === current) {
+                    button.setAttribute("aria-current", "page");
+                } else {
+                    button.removeAttribute("aria-current");
+                }
+            }
+            for (const button of steps) {
+                const next = current + Number(button.dataset.step);
+                button.disabled = next < 0 || next > last;
+            }
+        };
+
+        for (const button of numbers) {
+            button.addEventListener("click", () => show(Number(button.dataset.go)));
+        }
+        for (const button of steps) {
+            button.addEventListener("click", () => show(current + Number(button.dataset.step)));
+        }
+        if (numbers.length > 0) {
+            show(0);
+        }
+    }
+</script>

@@ -1,0 +1,52 @@
+---
+// 모든 페이지의 마지막 구간: 밤에서 해돋이로. 떠오르는 해와 바다, 저작권 표기.
+import Stars from "./Stars.astro";
+import Water from "./Water.astro";
+import { site } from "../data/site";
+import styles from "./Horizon.module.css";
+
+interface Props {
+    /** 화면 한 장을 채웁니다(홈). */
+    full?: boolean;
+}
+
+const { full = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class:list={[styles.horizon, full && styles.full]} data-band>
+    <Stars class={styles.stars} count={18} />
+    <div class={`container ${styles.body}`}>
+        <slot />
+    </div>
+    <div class={styles.shore} aria-hidden="true">
+        <div class={styles.sun}></div>
+        <div class={styles.sea}>
+            <Water
+                options={{
+                    w: 640,
+                    h: 94,
+                    speed: 0.4,
+                    cx: 0.5,
+                    hw0: 0.045,
+                    hw1: 0.065,
+                    wob: 0.01,
+                    crest: 0.032,
+                    top: [112, 122, 205],
+                    bot: [44, 52, 128],
+                    sun: [255, 240, 208],
+                }}
+            />
+        </div>
+    </div>
+    <div class={styles.foot}>
+        <div class={`container ${styles.footRow}`}>
+            <span>© {year} Sonofe</span>
+            <nav class={styles.policies} aria-label="조항">
+                {site.policies.map((policy) => (
+                    <a href={policy.href}>{policy.label}</a>
+                ))}
+            </nav>
+        </div>
+    </div>
+</footer>

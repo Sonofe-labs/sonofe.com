@@ -1,26 +1,101 @@
 ---
-import Logo from "../assets/logo.svg";
 import ProjectCard from "../components/ProjectCard.astro";
+import Stars from "../components/Stars.astro";
+import Water from "../components/Water.astro";
 import { projects } from "../data/projects";
+import { site } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import styles from "../styles/HomePage.module.css";
 ---
 
-<BaseLayout>
-    <section class={styles.intro}>
-        <Logo class={styles.logo} width={96} height={96} aria-hidden="true" />
-        <h1 class={styles.title}>Sonofe</h1>
-        <p class={styles.tagline}>행복한 꿈을 만들어갑니다.</p>
+<BaseLayout fullClosing closingNumber="02">
+    <!-- 00 INTRO · 노을: 해가 지는 바다가 배경이고, 바다는 아래로 갈수록 깊어지고 다음 구간이 그 색을 이어받습니다 -->
+    <section class={`band band-full ${styles.intro}`} data-band data-sea>
+        <div class={`container ${styles.introBody}`}>
+            <span class={styles.eyebrow}>
+                <span>{site.eyebrow}</span>
+            </span>
+            <h1 class={styles.title}>{site.name}</h1>
+            <p class={styles.meaning}>{site.meaning}</p>
+            <p class={styles.lead}>{site.lead}</p>
+            <p class={styles.sub}>{site.sub}</p>
+            <div class={styles.actions}>
+                <a class="pill pill-lg" href="#projects">
+                    프로젝트 보기
+                    <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true">
+                        <path d="M7 1v12M2 8l5 5 5-5"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class={styles.shore} aria-hidden="true" data-shore>
+            <div class={styles.sun}></div>
+            <div class={styles.sea}>
+                <Water
+                    options={{
+                        w: 640,
+                        h: 110,
+                        speed: 0.4,
+                        cx: 0.72,
+                        hw0: 0.04,
+                        hw1: 0.07,
+                        wob: 0.01,
+                        crest: 0.03,
+                        top: [168, 162, 230],
+                        bot: [139, 133, 199],
+                        sun: [255, 222, 186],
+                    }}
+                />
+            </div>
+        </div>
+        <span class={styles.scrollHint} aria-hidden="true">
+            SCROLL
+        </span>
     </section>
 
-    <section>
-        <h2 class={styles.sectionTitle}>프로젝트</h2>
-        <ul class={styles.projects}>
-            {projects.map((project) => (
-                <li>
-                    <ProjectCard project={project} />
-                </li>
-            ))}
-        </ul>
+    <!-- 01 PROJECTS · 바다 색을 이어받아 밤으로 -->
+    <section class="band band-full band-deepening" id="projects" data-band>
+        <Stars class={styles.stars} count={26} />
+        <div class="container">
+            <div class="band-head reveal">
+                <span class="label">
+                    <span>
+                        <b>01</b> Projects
+                    </span>
+                </span>
+                <h2>프로젝트</h2>
+            </div>
+            <ol class={styles.projects}>
+                {projects.map((project, index) => (
+                    <li class="reveal">
+                        <ProjectCard project={project} number={index + 1} />
+                    </li>
+                ))}
+            </ol>
+        </div>
     </section>
 </BaseLayout>
+
+<script>
+    // 바다와 다음 구간을 하나의 그라데이션으로 맞춥니다.
+    // 수평선 색에서 밤 색까지를 (바다 높이 + 다음 구간 높이) 전체에 고르게 나누고,
+    // 바다가 끝나는 지점의 색을 계산해 --sea-deep에 넣습니다.
+    // 화면이 낮거나 구간이 길어져도 경계에서 색이 급하게 바뀌지 않습니다.
+    const SEA_TOP = [168, 162, 230];
+    const NIGHT = [44, 38, 96];
+    const shore = document.querySelector<HTMLElement>("[data-shore]");
+    const next = document.querySelector<HTMLElement>("[data-sea] + [data-band]");
+
+    if (shore && next) {
+        const recalculate = () => {
+            const sea = shore.offsetHeight;
+            const total = sea + next.offsetHeight;
+            const t = total > 0 ? sea / total : 0;
+            const color = SEA_TOP.map((value, channel) => Math.round(value + (NIGHT[channel] - value) * t));
+            document.documentElement.style.setProperty("--sea-deep", `rgb(${color.join(",")})`);
+        };
+        recalculate();
+        new ResizeObserver(recalculate).observe(next);
+        addEventListener("resize", recalculate);
+    }
+</script>

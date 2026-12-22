@@ -13,16 +13,22 @@ const installer = release?.installer;
 <div class={styles.download}>
     {installer ? (
         <>
-            <a class={styles.button} href={installer.url}>
+            <a class={`pill pill-lg ${styles.button}`} href={installer.url}>
                 Windows용 다운로드
+                <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true">
+                    <path d="M7 1v12M2 8l5 5 5-5" />
+                </svg>
             </a>
             <span class={styles.info}>
                 {release.version} · {installer.sizeMb}MB
             </span>
         </>
     ) : (
-        <button class={styles.button} type="button" disabled>
-            Windows용 다운로드
-        </button>
+        <>
+            <button class={`pill pill-lg ${styles.button}`} type="button" disabled>
+                Windows용 다운로드
+            </button>
+            <span class={styles.info}>준비 중</span>
+        </>
     )}
 </div>

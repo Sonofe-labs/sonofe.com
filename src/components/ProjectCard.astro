@@ -1,18 +1,31 @@
 ---
+import { Image } from "astro:assets";
 import type { Project } from "../data/projects";
+import { getProjectImages } from "../lib/projectImages";
 import styles from "./ProjectCard.module.css";
 
 interface Props {
     project: Project;
+    number: number;
 }
 
-const { project } = Astro.props;
+const { project, number } = Astro.props;
+const preview = project.images ? getProjectImages(project.images)[0] : undefined;
 ---
 
 <a class={styles.card} href={project.href}>
-    <div>
-        <h3>{project.name}</h3>
+    <span class={styles.shot}>{preview ? <Image src={preview.image} alt="" /> : <span class={styles.blank} />}</span>
+    <div class={styles.text}>
+        <span class={styles.number}>{String(number).padStart(2, "0")}</span>
+        <div class={styles.heading}>
+            <h3>{project.name}</h3>
+            <span class={styles.status}>{project.status}</span>
+        </div>
         <p class={styles.summary}>{project.summary}</p>
     </div>
-    <span class={styles.status}>{project.status}</span>
+    <span class={styles.go} aria-hidden="true">
+        <svg class="arrow" viewBox="0 0 14 14">
+            <path d="M2 12 12 2M4 2h8v8"></path>
+        </svg>
+    </span>
 </a>

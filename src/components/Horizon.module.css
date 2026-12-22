@@ -1,0 +1,128 @@
+.horizon {
+    --pill-bg: var(--sun);
+    --pill-fg: var(--ink);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 780px;
+    padding-top: var(--header-h);
+    overflow: hidden;
+    background: var(--sky-sunrise);
+    color: var(--on-dark);
+}
+
+.full {
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+/* 별은 아직 밤인 윗부분에만 남습니다 */
+.stars {
+    inset: 0 0 72%;
+    opacity: 0.6;
+}
+
+/* 글자와 버튼은 해·바다보다 위에 놓습니다 */
+.body {
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 40px;
+    padding-bottom: 170px;
+}
+
+/* 화면 한 장을 채우지 않는 페이지(세부 페이지)는 여백을 조금 줄입니다 */
+.horizon:not(.full) .body {
+    padding-top: 32px;
+}
+
+.body :global(.label) {
+    color: var(--gold);
+}
+
+.body p {
+    margin-top: 16px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 550;
+}
+
+.shore {
+    position: relative;
+    pointer-events: none;
+    height: 200px;
+}
+
+.sun {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: #fff6dc;
+    box-shadow:
+        0 0 0 14px rgba(255, 246, 220, 0.28),
+        0 0 120px 46px rgba(255, 226, 170, 0.8);
+    transform: translate(-50%, 34%);
+}
+
+.sea {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #5a63b8, #2f3684);
+}
+
+/* 푸터: 왼쪽에 저작권, 오른쪽에 조항 링크 */
+.foot {
+    position: absolute;
+    right: 0;
+    bottom: 18px;
+    left: 0;
+    z-index: 1;
+    color: #eef1ff;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+}
+
+.footRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.policies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+}
+
+.policies a {
+    text-underline-offset: 4px;
+}
+
+.policies a:first-child {
+    font-weight: 700;
+}
+
+.policies a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+    .body {
+        padding-bottom: 130px;
+    }
+
+    .sun {
+        width: 160px;
+        height: 160px;
+    }
+}
