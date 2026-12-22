@@ -10,10 +10,12 @@ interface Props {
 }
 
 const { project, number } = Astro.props;
+// 주소가 없는 프로젝트(준비 중)는 링크가 아니라 이동하지 않는 카드로 그립니다
+const Tag = project.href ? "a" : "div";
 const preview = project.images ? getProjectImages(project.images)[0] : undefined;
 ---
 
-<a class={styles.card} href={project.href}>
+<Tag class={styles.card} href={project.href}>
     <span class={styles.shot}>{preview ? <Image src={preview.image} alt="" /> : <span class={styles.blank} />}</span>
     <div class={styles.text}>
         <span class={styles.number}>{String(number).padStart(2, "0")}</span>
@@ -23,9 +25,11 @@ const preview = project.images ? getProjectImages(project.images)[0] : undefined
         </div>
         <p class={styles.summary}>{project.summary}</p>
     </div>
-    <span class={styles.go} aria-hidden="true">
-        <svg class="arrow" viewBox="0 0 14 14">
-            <path d="M2 12 12 2M4 2h8v8"></path>
-        </svg>
-    </span>
-</a>
+    {project.href && (
+        <span class={styles.go} aria-hidden="true">
+            <svg class="arrow" viewBox="0 0 14 14">
+                <path d="M2 12 12 2M4 2h8v8" />
+            </svg>
+        </span>
+    )}
+</Tag>

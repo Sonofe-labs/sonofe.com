@@ -13,7 +13,7 @@
         box-shadow 0.2s;
 }
 
-.card:hover {
+.card[href]:hover {
     box-shadow:
         inset 4px 0 0 var(--coral),
         var(--shadow);
@@ -97,7 +97,7 @@
         color 0.2s;
 }
 
-.card:hover .go {
+.card[href]:hover .go {
     background: var(--coral);
     box-shadow: none;
     color: #fff;
