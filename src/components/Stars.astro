@@ -1,0 +1,39 @@
+---
+// 밤 구간의 별. 고정 난수로 찍어 격자처럼 보이지 않으면서 빌드마다 같은 배치가 나옵니다.
+interface Props {
+    count?: number;
+    class?: string;
+}
+
+const { count = 28, class: className } = Astro.props;
+
+let seed = 7 + count;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+const stars = Array.from({ length: count }, () => {
+    const size = (1 + random() * 2).toFixed(1);
+    const left = (random() * 100).toFixed(1);
+    const top = (random() * 100).toFixed(1);
+    const opacity = (0.25 + random() * 0.55).toFixed(2);
+    return `left:${left}%;top:${top}%;width:${size}px;height:${size}px;opacity:${opacity}`;
+});
+---
+
+<div class:list={["stars", className]} aria-hidden="true">
+    {stars.map((style) => (
+        <i style={style} />
+    ))}
+</div>
+
+<style>
+    .stars {
+        position: absolute;
+        pointer-events: none;
+    }
+
+    i {
+        position: absolute;
+        border-radius: 50%;
+        background: #fff;
+    }
+</style>

@@ -1,0 +1,278 @@
+.horizon {
+    --pill-bg: var(--sun);
+    --pill-fg: var(--ink);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 780px;
+    padding-top: var(--header-h);
+    overflow: hidden;
+    background: var(--sky-moonlit);
+    color: var(--on-dark);
+}
+
+.full {
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+/* 별은 수평선 위의 밤하늘 전체에 뜹니다 */
+.stars {
+    inset: 0 0 26%;
+    opacity: 0.85;
+}
+
+/* 글자와 버튼은 달·바다보다 위에 놓습니다 */
+.body {
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 40px;
+    padding-bottom: 170px;
+}
+
+/* 화면 한 장을 채우지 않는 페이지(세부 페이지)는 여백을 조금 줄입니다 */
+.horizon:not(.full) .body {
+    padding-top: 32px;
+}
+
+.body :global(.label) {
+    color: var(--gold);
+}
+
+.body p {
+    margin-top: 16px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 550;
+}
+
+.shore {
+    position: relative;
+    pointer-events: none;
+    height: 200px;
+}
+
+/* 달: 수평선에 걸쳐 아랫부분이 바다에 잠깁니다. 가로 위치(left)는 물에 비친 달빛(Horizon.astro의 cx)과 맞춥니다 */
+.moon {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 32%, #fffef6 0%, #f0eee2 58%, #d6d8d2 100%);
+    box-shadow:
+        0 0 0 14px rgba(226, 233, 255, 0.1),
+        0 0 100px 36px rgba(184, 200, 255, 0.34);
+    transform: translate(-50%, 38%);
+}
+
+.sea {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #34428d, #0f1447);
+}
+
+/* 돌다리: 바다 앞에 놓인 돌 난간과 양쪽 가로등. 푸터가 난간 위에 놓입니다 */
+.bridge {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 100px;
+    pointer-events: none;
+}
+
+.wall {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 100px;
+    border-top: 14px solid #5a5e94;
+    background: linear-gradient(180deg, #3a3e72, #25274f);
+    box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.12),
+        0 -6px 18px rgba(8, 10, 40, 0.45);
+}
+
+.stones {
+    position: absolute;
+    inset: 0;
+}
+
+.stones path {
+    fill: none;
+    stroke: rgba(10, 12, 40, 0.42);
+    stroke-width: 2;
+}
+
+/* 난간 양끝의 기둥. 가로등이 이 위에 섭니다 */
+.pier {
+    position: absolute;
+    bottom: 0;
+    width: 60px;
+    height: 128px;
+    border-top: 12px solid #6a6ea8;
+    background: linear-gradient(180deg, #454982, #2b2d5a);
+    box-shadow: 0 0 0 2px rgba(10, 12, 40, 0.35);
+}
+
+.pier.left,
+.lamp.left {
+    left: 4%;
+}
+
+.pier.right,
+.lamp.right {
+    right: 4%;
+}
+
+.lamp {
+    position: absolute;
+    bottom: 128px;
+    width: 60px;
+    height: 100px;
+}
+
+.pole {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 8px;
+    height: 70px;
+    border-radius: 3px;
+    background: #14163a;
+    transform: translateX(-50%);
+}
+
+.lantern {
+    position: absolute;
+    bottom: 64px;
+    left: 50%;
+    width: 24px;
+    height: 34px;
+    border: 3px solid #14163a;
+    border-radius: 4px 4px 2px 2px;
+    background: #ffe3a6;
+    box-shadow: 0 0 14px 4px rgba(255, 214, 140, 0.7);
+    transform: translateX(-50%);
+}
+
+.lantern::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: -7px;
+    width: 32px;
+    height: 12px;
+    margin-bottom: 3px;
+    background: #14163a;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.glow {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 214, 140, 0.34) 0%, rgba(255, 214, 140, 0) 68%);
+    transform: translateX(-50%);
+    animation: flicker 5s ease-in-out infinite;
+}
+
+@keyframes flicker {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    45% {
+        opacity: 0.82;
+    }
+    70% {
+        opacity: 0.95;
+    }
+}
+
+/* 푸터: 왼쪽에 저작권, 오른쪽에 조항 링크 */
+.foot {
+    position: absolute;
+    right: 0;
+    bottom: 18px;
+    left: 0;
+    z-index: 1;
+    color: #eef1ff;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+}
+
+.footRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.policies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+}
+
+.policies a {
+    text-underline-offset: 4px;
+}
+
+.policies a:first-child {
+    font-weight: 700;
+}
+
+.policies a:hover {
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glow {
+        animation: none;
+    }
+}
+
+@media (max-width: 960px) {
+    .pier {
+        width: 44px;
+    }
+
+    .pier.left,
+    .lamp.left {
+        left: 3%;
+    }
+
+    .pier.right,
+    .lamp.right {
+        right: 3%;
+    }
+
+    .lamp {
+        width: 44px;
+        transform: scale(0.85);
+        transform-origin: bottom center;
+    }
+
+    .body {
+        padding-bottom: 130px;
+    }
+
+    .moon {
+        width: 120px;
+        height: 120px;
+    }
+}

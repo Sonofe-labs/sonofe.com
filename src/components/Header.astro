@@ -1,0 +1,92 @@
+---
+import { site } from "../data/site";
+import styles from "./Header.module.css";
+---
+
+<header class={styles.header} data-header>
+    <div class={`container ${styles.inner}`}>
+        <a class={styles.logo} href="/">
+            <svg class={styles.mark} viewBox="13 6 22 22" width="30" height="30" aria-hidden="true">
+                <path d="M24.8 17.5c.5-5.5 4.5-9.5 8.2-8.5 1.2 4-1.8 9-8.2 8.5zM24.8 19c4-.8 7.2 1.5 6.7 5.3-2.7 2.2-6.4.3-6.7-5.3zM23.2 17.5c-.5-5.5-4.5-9.5-8.2-8.5-1.2 4 1.8 9 8.2 8.5zM23.2 19c-4-.8-7.2 1.5-6.7 5.3 2.7 2.2 6.4.3 6.7-5.3z"></path>
+                <path class={styles.body} d="M24 13v13M24 13l-2-3.5M24 13l2-3.5"></path>
+            </svg>
+            <span>{site.name}</span>
+        </a>
+        <nav class={styles.nav} aria-label="주요 메뉴">
+            <a href="/#projects">Projects</a>
+        </nav>
+    </div>
+    <div class={styles.progress} data-progress></div>
+</header>
+
+<script>
+    // 헤더 배경이 스크롤 위치의 페이지 배경을 따라갑니다.
+    // 각 구간([data-band])의 배경(단색 또는 세로 그라데이션)을 읽어 두고, 헤더가 지나는 지점의 색을 계산합니다.
+    // 구간 배경을 바꾸면 헤더는 자동으로 따라오므로 여기는 손댈 필요가 없습니다.
+    type Stop = { color: number[]; at: number | null };
+
+    const header = document.querySelector<HTMLElement>("[data-header]")!;
+    const progress = header.querySelector<HTMLElement>("[data-progress]")!;
+    const toRgb = (text: string) => text.split(",").slice(0, 3).map(Number);
+
+    const bands = [...document.querySelectorAll<HTMLElement>("[data-band]")].map((element) => {
+        const style = getComputedStyle(element);
+        const matches = [...style.backgroundImage.matchAll(/rgba?\(([^)]+)\)\s*([\d.]+)?%?/g)];
+        const stops: Stop[] = matches.length
+            ? matches.map((match) => ({ color: toRgb(match[1]), at: match[2] === undefined ? null : +match[2] / 100 }))
+            : [{ color: toRgb(style.backgroundColor.replace(/rgba?\(|\)/g, "")), at: 0 }];
+        stops.forEach((stop, index) => {
+            stop.at ??= stops.length > 1 ? index / (stops.length - 1) : 0;
+        });
+        return { element, stops };
+    });
+
+    function colorAt(stops: Stop[], t: number) {
+        if (t <= stops[0].at!) {
+            return stops[0].color;
+        }
+        for (let i = 1; i < stops.length; i++) {
+            if (t <= stops[i].at!) {
+                const from = stops[i - 1];
+                const to = stops[i];
+                const k = (t - from.at!) / (to.at! - from.at! || 1);
+                return from.color.map((value, channel) => Math.round(value + (to.color[channel] - value) * k));
+            }
+        }
+        return stops[stops.length - 1].color;
+    }
+
+    function paintHeader() {
+        if (bands.length === 0) {
+            return;
+        }
+        const y = header.offsetHeight / 2;
+        const band =
+            bands.find(({ element }) => {
+                const rect = element.getBoundingClientRect();
+                return rect.top <= y && rect.bottom > y;
+            }) ?? bands[0];
+        const rect = band.element.getBoundingClientRect();
+        const color = colorAt(band.stops, Math.min(1, Math.max(0, (y - rect.top) / rect.height)));
+        // 배경색을 그대로 쓰지 않고 가시성을 위해 보정합니다:
+        // 어둡거나 중간 톤은 짙은 남색 쪽으로, 밝은 톤은 흰색 쪽으로 당깁니다.
+        const luminance = (0.299 * color[0] + 0.587 * color[1] + 0.114 * color[2]) / 255;
+        const dark = luminance < 0.62;
+        const target = dark ? [20, 19, 56] : [255, 255, 255];
+        const strength = dark ? 0.3 + 0.35 * luminance : 0.5;
+        const mixed = color.map((value, channel) => Math.round(value + (target[channel] - value) * strength));
+        header.style.background = `rgba(${mixed.join(",")},.94)`;
+        header.dataset.tone = dark ? "dark" : "light";
+    }
+
+    function onScroll() {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        header.toggleAttribute("data-scrolled", scrollY > 20);
+        paintHeader();
+        progress.style.width = `${max > 0 ? Math.min(1, scrollY / max) * 100 : 0}%`;
+    }
+
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    onScroll();
+</script>

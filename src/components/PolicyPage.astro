@@ -1,0 +1,32 @@
+---
+// 조항 페이지(개인정보처리방침, 이용약관)의 공통 틀. 본문은 흰 카드 안에 씁니다.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Stars from "./Stars.astro";
+import styles from "./PolicyPage.module.css";
+
+interface Props {
+    title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<BaseLayout title={title}>
+    <section class={`band band-sunset ${styles.intro}`} data-band>
+        <div class="container">
+            <span class="label">
+                <span>Policy</span>
+            </span>
+            <h1 class={styles.title}>{title}</h1>
+        </div>
+    </section>
+
+    <section class={`band band-nightfall ${styles.body}`} data-band>
+        <Stars class={styles.stars} count={26} />
+        <div class="container">
+            <article class={styles.card}>
+                <slot />
+            </article>
+        </div>
+    </section>
+</BaseLayout>

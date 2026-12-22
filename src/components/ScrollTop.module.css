@@ -1,0 +1,62 @@
+.button {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(37, 31, 66, 0.9);
+    color: var(--on-dark);
+    box-shadow: 0 8px 24px -8px rgba(37, 31, 66, 0.5);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+        opacity 0.25s,
+        transform 0.25s,
+        visibility 0.25s,
+        background 0.3s,
+        color 0.3s;
+}
+
+.button[data-visible] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.button[data-tone="dark"] {
+    background: var(--sun);
+    color: var(--dusk-1);
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (width <= 639px) {
+    .button {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button {
+        transition: none;
+    }
+}

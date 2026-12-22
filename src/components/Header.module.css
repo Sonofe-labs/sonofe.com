@@ -1,0 +1,104 @@
+/* 배경색은 스크롤 위치의 페이지 색을 따라 스크립트가 실시간으로 칠합니다 */
+.header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--header-h);
+    transition:
+        color 0.3s,
+        box-shadow 0.3s;
+}
+
+.header[data-scrolled] {
+    box-shadow: 0 1px 0 var(--line);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+.header[data-tone="dark"] {
+    color: var(--on-dark);
+}
+
+.header[data-tone="dark"][data-scrolled] {
+    box-shadow: 0 1px 0 var(--line-d);
+}
+
+.inner {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.logo {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.logo span {
+    line-height: 1;
+    text-box: trim-both cap alphabetic;
+}
+
+/* 나비: 밝은 구간은 코랄, 어두운 구간은 골드 */
+.mark {
+    flex: none;
+    fill: var(--coral);
+    transition: fill 0.3s;
+}
+
+.body {
+    fill: none;
+    stroke: var(--coral);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    transition: stroke 0.3s;
+}
+
+.header[data-tone="dark"] .mark {
+    fill: var(--gold);
+}
+
+.header[data-tone="dark"] .body {
+    stroke: var(--gold);
+}
+
+.nav {
+    display: flex;
+    gap: 6px;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1;
+    transition: background 0.2s;
+}
+
+.nav a:hover {
+    background: rgba(37, 31, 66, 0.07);
+}
+
+.header[data-tone="dark"] .nav a:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #9fb0f2, #f3a9c0, #f7a063, #b9557f, #3b2f7a);
+}

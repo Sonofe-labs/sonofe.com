@@ -1,12 +1,20 @@
 ---
 import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Horizon from "../components/Horizon.astro";
+import ScrollTop from "../components/ScrollTop.astro";
+import { site } from "../data/site";
 
 interface Props {
     title?: string;
     description?: string;
+    /** 마지막 구간(버그 제보)이 화면 한 장을 채웁니다. 구간이 화면 한 장인 페이지(홈)에서 씁니다. */
+    fullClosing?: boolean;
+    /** 마지막 구간(버그 제보)의 라벨 번호 */
+    closingNumber?: string;
 }
 
-const { title, description = "행복한 꿈을 만들어가는, Sonofe" } = Astro.props;
+const { title, description = "행복한 꿈을 만들어가는, Sonofe", fullClosing = false, closingNumber } = Astro.props;
 const pageTitle = title ? `${title} · Sonofe` : "Sonofe";
 ---
 
@@ -18,12 +26,50 @@ const pageTitle = title ? `${title} · Sonofe` : "Sonofe";
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
         <meta name="description" content={description} />
+        <meta name="theme-color" content="#fffaf3" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+        />
         <title>{pageTitle}</title>
     </head>
     <body>
+        <Header />
         <main>
             <slot />
         </main>
+        <!-- 모든 페이지의 맨 아래: 버그 제보(게시판 준비 중) -->
+        <Horizon full={fullClosing}>
+            <span class="label" id="bug-report">
+                <span>{closingNumber && <b>{closingNumber}</b>} Bug Report</span>
+            </span>
+            <h2>{site.bugReport.title}</h2>
+            <p>{site.bugReport.text}</p>
+        </Horizon>
+        <ScrollTop />
     </body>
 </html>
+
+<script>
+    // 등장 효과: .reveal 요소가 화면에 들어오면 아래에서 위로 올라오며 나타납니다
+    const observer = new IntersectionObserver(
+        (entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("in");
+                    observer.unobserve(entry.target);
+                }
+            }
+        },
+        { threshold: 0.1 },
+    );
+    for (const element of document.querySelectorAll(".reveal")) {
+        observer.observe(element);
+    }
+</script>

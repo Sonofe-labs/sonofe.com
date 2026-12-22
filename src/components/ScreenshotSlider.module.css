@@ -2,14 +2,14 @@
     --gap-between: 16px;
 
     position: relative;
-    margin-bottom: var(--space-section);
 }
 
 .track {
     display: flex;
     gap: var(--gap-between);
     margin: 0;
-    padding: 0;
+    /* 선택된 화면의 테두리가 잘리지 않게 둘레를 조금 띄웁니다 */
+    padding: 6px;
     overflow-x: auto;
     list-style: none;
     scroll-behavior: smooth;
@@ -26,13 +26,18 @@
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 10;
-    border: 2px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px var(--line);
     object-fit: cover;
+    opacity: 0.72;
+    transition: opacity 0.3s;
 }
 
 .slide[aria-current] .image {
-    border-color: var(--sun);
+    box-shadow:
+        0 0 0 3px var(--card),
+        0 18px 40px -20px rgba(37, 31, 66, 0.6);
+    opacity: 1;
 }
 
 .arrow {
@@ -45,14 +50,16 @@
     padding: 0;
     border: none;
     border-radius: 50%;
-    background: var(--night);
-    color: var(--text);
+    background: var(--card);
+    box-shadow: 0 8px 20px -10px rgba(37, 31, 66, 0.6);
+    color: var(--ink);
     cursor: pointer;
     transform: translateY(-50%);
 }
 
 .arrow:hover {
-    color: var(--sun);
+    background: var(--coral);
+    color: #fff;
 }
 
 .arrow path {

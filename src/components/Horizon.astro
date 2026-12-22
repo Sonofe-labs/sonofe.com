@@ -1,0 +1,76 @@
+---
+// 모든 페이지의 마지막 구간: 달이 뜬 밤바다와 돌다리. 달, 물에 비친 달빛, 난간과 가로등, 저작권 표기.
+import Stars from "./Stars.astro";
+import Water from "./Water.astro";
+import { site } from "../data/site";
+import styles from "./Horizon.module.css";
+
+interface Props {
+    /** 화면 한 장을 채웁니다(홈). */
+    full?: boolean;
+}
+
+const { full = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class:list={[styles.horizon, full && styles.full]} data-band>
+    <Stars class={styles.stars} count={40} />
+    <div class={`container ${styles.body}`}>
+        <slot />
+    </div>
+    <div class={styles.shore} aria-hidden="true">
+        <div class={styles.moon}></div>
+        <div class={styles.sea}>
+            <Water
+                options={{
+                    w: 640,
+                    h: 94,
+                    speed: 0.4,
+                    cx: 0.5,
+                    hw0: 0.03,
+                    hw1: 0.05,
+                    wob: 0.012,
+                    crest: 0.02,
+                    top: [52, 66, 141],
+                    bot: [15, 20, 71],
+                    sun: [205, 218, 255],
+                }}
+            />
+        </div>
+        <div class={styles.bridge}>
+            <div class={`${styles.lamp} ${styles.left}`}>
+                <i class={styles.glow}></i>
+                <i class={styles.lantern}></i>
+                <i class={styles.pole}></i>
+            </div>
+            <div class={`${styles.lamp} ${styles.right}`}>
+                <i class={styles.glow}></i>
+                <i class={styles.lantern}></i>
+                <i class={styles.pole}></i>
+            </div>
+            <div class={`${styles.pier} ${styles.left}`}></div>
+            <div class={`${styles.pier} ${styles.right}`}></div>
+            <div class={styles.wall}>
+                <svg class={styles.stones} width="100%" height="100%">
+                    <defs>
+                        <pattern id="stone" width="120" height="52" patternUnits="userSpaceOnUse">
+                            <path d="M0 26H120M0 52H120M60 0V26M0 26V52M120 26V52"></path>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#stone)"></rect>
+                </svg>
+            </div>
+        </div>
+    </div>
+    <div class={styles.foot}>
+        <div class={`container ${styles.footRow}`}>
+            <span>© {year} Sonofe</span>
+            <nav class={styles.policies} aria-label="조항">
+                {site.policies.map((policy) => (
+                    <a href={policy.href}>{policy.label}</a>
+                ))}
+            </nav>
+        </div>
+    </div>
+</footer>

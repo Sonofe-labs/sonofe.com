@@ -1,43 +1,69 @@
+/* 스크롤이 시간의 흐름입니다: 노을 → 밤 → 달이 뜬 밤바다. 색은 여기 변수로만 씁니다. */
 :root {
-    color-scheme: dark;
-    --night: #131a3c;
-    --night-soft: #1e2750;
-    --line: #35406f;
-    --text: #f4eee2;
-    --muted: #b3b9d6;
-    --sun: #fbb873;
-    --rose: #e07a86;
-    --page: 960px;
-    --gap: 24px;
-    --radius: 12px;
-    --space-page: 64px;
-    --space-section: 72px;
-    --space-block: 40px;
-    --text-title: 48px;
-    --text-heading: 22px;
-    --text-lead: 18px;
-    --text-small: 14px;
+    color-scheme: light;
+
+    /* 밝은 구간 */
+    --dawn-1: #dcd9f8;
+    --dawn-2: #f6dbe6;
+    --dawn-3: #ffe6cf;
+    --paper: #fffaf3;
+    --card: #fff;
+
+    /* 어두운 구간 */
+    --night: #2c2660;
+    --dusk-1: #191b47;
+    --dusk-2: #3b2f7a;
+    --dusk-3: #b9557f;
+    --dusk-4: #f7a063;
+
+    /* 글자 */
+    --ink: #251f42;
+    --muted: #665f80;
+    --on-dark: #f7f3ff;
+    --muted-d: #c2b9de;
+
+    /* 포인트: 밝은 곳은 코랄, 어두운 곳은 골드 */
+    --coral: #e2583a;
+    --gold: #ffcf8f;
+    --sun: #fff3d6;
+    --date: #b9812a;
+
+    /* 선, 그림자 */
+    --line: rgba(37, 31, 66, 0.13);
+    --line-d: rgba(255, 255, 255, 0.16);
+    --shadow: 0 18px 40px -28px rgba(59, 47, 122, 0.35), 0 0 0 1px var(--line);
+
+    /* 그라데이션(큰 제목, 번호) */
+    --grad: linear-gradient(100deg, #3b2f7a 0%, #b9557f 55%, #ee7b47 100%);
+
+    /* 구간 배경. 한 구간의 끝 색은 다음 구간의 시작 색과 같아야 이음매가 보이지 않습니다. */
+    --sky-sunset: linear-gradient(180deg, var(--paper) 0%, var(--dawn-3) 14%, var(--dawn-2) 48%, var(--dawn-1) 100%);
+    --sky-nightfall: linear-gradient(180deg, var(--dawn-1) 0%, #b7a8e0 34%, #6a559f 72%, var(--night) 100%);
+    /* 홈: 수평선(--sea-top)에서 밤(--night)까지를 하나의 그라데이션으로 봅니다.
+       --sea-deep은 그 사이에서 바다가 끝나는 지점의 색이고, 다음 구간이 그대로 이어받습니다.
+       index.astro의 스크립트가 실제 높이에 맞춰 다시 계산하며, 아래 값은 계산 전의 기본값입니다. */
+    --sea-top: #a8a2e6;
+    --sea-deep: #8b85c7;
+    --sky-deepening: linear-gradient(180deg, var(--sea-deep) 0%, var(--night) 100%);
+    --sky-night: linear-gradient(180deg, var(--night) 0%, #262258 55%, var(--night) 100%);
+    /* 마지막 구간: 밤하늘이 수평선 쪽에서 아주 조금 밝아집니다(바다는 그 아래 200px) */
+    --sky-moonlit: linear-gradient(180deg, var(--night) 0%, #232865 52%, #3a4894 74%, #3a4894 100%);
+
+    --butterfly: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2213%206%2022%2022%22%3E%3Cpath%20d%3D%22M24.8%2017.5c.5-5.5%204.5-9.5%208.2-8.5%201.2%204-1.8%209-8.2%208.5zM24.8%2019c4-.8%207.2%201.5%206.7%205.3-2.7%202.2-6.4.3-6.7-5.3zM23.2%2017.5c-.5-5.5-4.5-9.5-8.2-8.5-1.2%204%201.8%209%208.2%208.5zM23.2%2019c-4-.8-7.2%201.5-6.7%205.3%202.7%202.2%206.4.3%206.7-5.3z%22/%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20d%3D%22M24%2013v13M24%2013l-2-3.5M24%2013l2-3.5%22/%3E%3C/svg%3E");
+
+    --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --display: "Outfit", "Pretendard Variable", Pretendard, sans-serif;
+    --mono: ui-monospace, "SF Mono", Consolas, monospace;
+
+    --header-h: 72px;
+    --page: 1160px;
+    --gutter: 36px;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 960px) {
     :root {
-        --space-page: 48px;
-        --space-section: 56px;
-        --space-block: 32px;
-        --text-title: 40px;
-        --text-heading: 20px;
-        --text-lead: 17px;
-    }
-}
-
-@media (max-width: 639px) {
-    :root {
-        --gap: 20px;
-        --space-page: 32px;
-        --space-section: 48px;
-        --space-block: 28px;
-        --text-title: 32px;
-        --text-lead: 16px;
+        --header-h: 62px;
+        --gutter: 20px;
     }
 }
 
@@ -47,25 +73,20 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
     margin: 0;
-    background: var(--night);
-    color: var(--text);
-    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
     line-height: 1.7;
     word-break: keep-all;
     overflow-wrap: anywhere;
-}
-
-main {
-    flex: 1;
-    width: 100%;
-    max-width: calc(var(--page) + var(--gap) * 2);
-    margin: 0 auto;
-    padding: var(--space-page) var(--gap);
+    -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -76,23 +97,224 @@ h3 {
     text-wrap: balance;
 }
 
+h2 {
+    margin-top: 12px;
+    font-size: clamp(36px, 4.6vw, 56px);
+    font-weight: 780;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+}
+
 p {
     margin: 0;
     text-wrap: pretty;
 }
 
 a {
-    color: var(--sun);
-    text-underline-offset: 4px;
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
 }
 
 :focus-visible {
-    outline: 2px solid var(--sun);
+    outline: 2px solid var(--coral);
     outline-offset: 3px;
 }
 
 img,
-svg {
+svg,
+canvas {
     display: block;
     max-width: 100%;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: calc(var(--page) + var(--gutter) * 2);
+    margin: 0 auto;
+    /* 위아래 여백은 구간마다 따로 주므로 좌우만 정합니다 */
+    padding-inline: var(--gutter);
+}
+
+/* ---------- 구간(band): 전체 폭 섹션 ---------- */
+.band {
+    position: relative;
+    padding: calc(var(--header-h) + 44px) 0 72px;
+}
+
+/* 화면 한 장을 채우는 구간. 내용이 길면 그만큼 늘어납니다. */
+.band-full {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.band-sunset {
+    background: var(--sky-sunset);
+}
+
+.band-nightfall {
+    background: var(--sky-nightfall);
+}
+
+/* 바다에서 밤으로 깊어지는 구간: 밝은 글자 */
+.band-deepening {
+    background: var(--sky-deepening);
+    color: var(--on-dark);
+}
+
+.band-deepening .label {
+    color: var(--on-dark);
+}
+
+.band-deepening .label::before {
+    background: var(--gold);
+}
+
+/* 밤 구간: 밝은 글자, 포인트는 골드 */
+.band-night {
+    background: var(--sky-night);
+    color: var(--on-dark);
+}
+
+.band-night .label {
+    color: var(--gold);
+}
+
+.band-head {
+    margin-bottom: 48px;
+}
+
+/* ---------- 섹션 라벨: 나비 + 번호 + 영문 ---------- */
+.label {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--coral);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.label::before {
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    content: "";
+    -webkit-mask: var(--butterfly) center / contain no-repeat;
+    mask: var(--butterfly) center / contain no-repeat;
+}
+
+.label span {
+    line-height: 1;
+    text-box: trim-both cap alphabetic;
+}
+
+.label b {
+    margin-right: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 알약 버튼 ---------- */
+.pill {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--pill-bg, var(--ink));
+    color: var(--pill-fg, #fff);
+    font-size: 14.5px;
+    font-weight: 650;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        transform 0.2s,
+        background 0.3s,
+        color 0.3s;
+}
+
+.pill:hover {
+    transform: translateY(-2px);
+}
+
+.pill-line {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+    color: inherit;
+}
+
+.pill-lg {
+    height: 52px;
+    padding: 0 26px;
+    font-size: 15.5px;
+}
+
+.pill:disabled {
+    background: var(--line);
+    color: var(--muted);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.arrow {
+    flex: none;
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+}
+
+/* ---------- 등장 효과 ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        opacity 0.7s,
+        transform 0.7s;
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+@media (max-width: 960px) {
+    .band {
+        padding: calc(var(--header-h) + 32px) 0 56px;
+    }
+
+    .band-head {
+        margin-bottom: 32px;
+    }
+}
+
+/* 스크립트가 꺼져 있어도 내용은 보이게 합니다 */
+@media (scripting: none) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }

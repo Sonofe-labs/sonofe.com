@@ -1,34 +1,23 @@
 .download {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
     align-items: center;
 }
 
 .button {
-    padding: 12px 24px;
-    border: none;
-    border-radius: var(--radius);
-    background: var(--sun);
-    color: var(--night);
-    font: inherit;
-    font-weight: 700;
-    text-decoration: none;
+    height: 56px;
+    padding: 0 30px;
+    font-size: 16px;
 }
 
-.button:hover:not(:disabled) {
-    background: var(--text);
-}
-
-.button:disabled {
-    background: var(--line);
-    color: var(--muted);
-    cursor: not-allowed;
-}
-
+/* 덜 중요한 정보는 조용하게: 작은 골드 글자 */
 .info {
-    color: var(--muted);
-    font-size: var(--text-small);
+    color: var(--date);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
 }
 
 @media (max-width: 639px) {
@@ -38,6 +27,5 @@
 
     .button {
         width: 100%;
-        text-align: center;
     }
 }
