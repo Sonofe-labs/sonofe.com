@@ -19,7 +19,7 @@ const preview = project.images ? getProjectImages(project.images)[0] : undefined
         <span class={styles.number}>{String(number).padStart(2, "0")}</span>
         <div class={styles.heading}>
             <h3>{project.name}</h3>
-            <span class={styles.status}>{project.status}</span>
+            {project.status && <span class={styles.status}>{project.status}</span>}
         </div>
         <p class={styles.summary}>{project.summary}</p>
     </div>

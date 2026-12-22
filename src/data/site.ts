@@ -1,4 +1,12 @@
 // 사이트 공통 문구. 디자인을 건드리지 않고 여기 내용만 바꾸면 됩니다.
+
+/** 프로젝트 세부 페이지의 소개(Detail). 특징 카드가 없으면 한 줄 설명만 보입니다. */
+export type ProjectDetail = {
+    title: string;
+    lead: string;
+    features: { title: string; text: string }[];
+};
+
 export const site = {
     name: "Sonofe",
     eyebrow: "Sonofe Labs",
@@ -16,7 +24,7 @@ export const site = {
         { label: "이용약관", href: "/terms" },
     ],
     // secretary.ai 소개(Detail). 문구는 여기서 바꿉니다.
-    secretaryDetail: {
+    secretaryDetail: <ProjectDetail>{
         title: "앱 소개",
         lead: "secretary.ai는 내 PC에서 실행하는 AI 비서예요. 이름과 말투를 정해 두면, 지난 이야기를 기억하며 이어서 대화해요.",
         features: [
@@ -25,6 +33,12 @@ export const site = {
             { title: "내 PC에 저장", text: "대화와 설정은 내 PC에 저장되고, API 키는 암호화해서 보관해요." },
             { title: "알아서 업데이트", text: "앱을 켤 때마다 새 버전을 확인해 가볍게 바꿔 끼워요." },
         ],
+    },
+    // 아직 정해지지 않은 두 번째 프로젝트의 자리
+    noneDetail: <ProjectDetail>{
+        title: "앱 소개",
+        lead: "준비 중입니다.",
+        features: [],
     },
     shareBoard: {
         title: "공유 게시판",
