@@ -25,7 +25,7 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZon
                     {dateFormat.format(latest.publishedAt)}
                 </time>
             </div>
-            {latest.notes && <p class={styles.notes}>{latest.notes}</p>}
+            {latest.notesHtml && <div class={styles.notes} set:html={latest.notesHtml} />}
         </article>
 
         {older.length > 0 && (
@@ -42,14 +42,34 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZon
                 </summary>
                 <ol class={styles.list}>
                     {older.map((release, index) => (
-                        <li class={styles.item} data-page={Math.floor(index / PAGE_SIZE)}>
-                            <div class={styles.head}>
-                                <h3>{release.title}</h3>
-                                <time class={styles.date} datetime={release.publishedAt.toISOString()}>
-                                    {dateFormat.format(release.publishedAt)}
-                                </time>
-                            </div>
-                            {release.notes && <p class={styles.notes}>{release.notes}</p>}
+                        <li class={styles.entry} data-page={Math.floor(index / PAGE_SIZE)}>
+                            {release.notesHtml ? (
+                                <details class={styles.fold}>
+                                    <summary class={styles.summary}>
+                                        <span class={styles.head}>
+                                            <h3>{release.title}</h3>
+                                            <time class={styles.date} datetime={release.publishedAt.toISOString()}>
+                                                {dateFormat.format(release.publishedAt)}
+                                            </time>
+                                        </span>
+                                        <span class={styles.plus} aria-hidden="true">
+                                            <svg viewBox="0 0 14 14">
+                                                <path d="M7 2v10M2 7h10" />
+                                            </svg>
+                                        </span>
+                                    </summary>
+                                    <div class={styles.notes} set:html={release.notesHtml} />
+                                </details>
+                            ) : (
+                                <div class={styles.summary}>
+                                    <span class={styles.head}>
+                                        <h3>{release.title}</h3>
+                                        <time class={styles.date} datetime={release.publishedAt.toISOString()}>
+                                            {dateFormat.format(release.publishedAt)}
+                                        </time>
+                                    </span>
+                                </div>
+                            )}
                         </li>
                     ))}
                 </ol>
@@ -81,14 +101,28 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZon
 
 <script>
     // 이전 업데이트의 쪽 이동. 스크립트가 꺼져 있으면 펼쳤을 때 전부 보입니다.
-    for (const root of document.querySelectorAll<HTMLElement>("[data-releases]")) {
+    for (const root of document.querySelectorAll<HTMLDetailsElement>("[data-releases]")) {
         const items = [...root.querySelectorAll<HTMLElement>("[data-page]")];
         const numbers = [...root.querySelectorAll<HTMLButtonElement>("[data-go]")];
         const steps = [...root.querySelectorAll<HTMLButtonElement>("[data-step]")];
         const last = numbers.length - 1;
         let current = 0;
 
+        // 펼쳐 둔 항목(+)을 모두 접습니다. 목록을 닫을 때와 쪽을 옮길 때 씁니다
+        const closeFolds = () => {
+            for (const fold of root.querySelectorAll<HTMLDetailsElement>("details[open]")) {
+                fold.open = false;
+            }
+        };
+
+        root.addEventListener("toggle", () => {
+            if (!root.open) {
+                closeFolds();
+            }
+        });
+
         const show = (page: number) => {
+            closeFolds();
             current = Math.min(Math.max(page, 0), Math.max(last, 0));
             for (const item of items) {
                 item.hidden = Number(item.dataset.page) !== current;
