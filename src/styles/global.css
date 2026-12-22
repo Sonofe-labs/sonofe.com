@@ -1,4 +1,4 @@
-/* 스크롤이 시간의 흐름입니다: 노을 → 밤 → 해돋이. 색은 여기 변수로만 씁니다. */
+/* 스크롤이 시간의 흐름입니다: 노을 → 밤 → 달이 뜬 밤바다. 색은 여기 변수로만 씁니다. */
 :root {
     color-scheme: light;
 
@@ -46,16 +46,8 @@
     --sea-deep: #8b85c7;
     --sky-deepening: linear-gradient(180deg, var(--sea-deep) 0%, var(--night) 100%);
     --sky-night: linear-gradient(180deg, var(--night) 0%, #262258 55%, var(--night) 100%);
-    --sky-sunrise: linear-gradient(
-        180deg,
-        var(--night) 0%,
-        #4a3a86 14%,
-        #8a4f90 30%,
-        #b65c8b 46%,
-        #d9737f 62%,
-        #f7a877 calc(100% - 280px),
-        #ffd9a8 calc(100% - 200px)
-    );
+    /* 마지막 구간: 밤하늘이 수평선 쪽에서 아주 조금 밝아집니다(바다는 그 아래 200px) */
+    --sky-moonlit: linear-gradient(180deg, var(--night) 0%, #232865 52%, #3a4894 74%, #3a4894 100%);
 
     --butterfly: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2213%206%2022%2022%22%3E%3Cpath%20d%3D%22M24.8%2017.5c.5-5.5%204.5-9.5%208.2-8.5%201.2%204-1.8%209-8.2%208.5zM24.8%2019c4-.8%207.2%201.5%206.7%205.3-2.7%202.2-6.4.3-6.7-5.3zM23.2%2017.5c-.5-5.5-4.5-9.5-8.2-8.5-1.2%204%201.8%209%208.2%208.5zM23.2%2019c-4-.8-7.2%201.5-6.7%205.3%202.7%202.2%206.4.3%206.7-5.3z%22/%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20d%3D%22M24%2013v13M24%2013l-2-3.5M24%2013l2-3.5%22/%3E%3C/svg%3E");
 
