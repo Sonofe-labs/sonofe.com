@@ -196,13 +196,73 @@
     }
 }
 
-/* 버그 제보: 프로젝트와 GitHub 사이의 짧은 밤 구간 */
-.bugReport:global(.band) {
-    padding-bottom: 40px;
+/* ---------- 버그 제보·문의(밤) ---------- */
+/* 화면 한 장을 채우고, 두 칸에 게시판이 들어올 자리를 잡아 둡니다. 글이 길어지면 그만큼 늘어납니다. */
+.support:global(.band) {
+    padding-bottom: 80px;
 }
 
-.bugReportText {
-    margin-top: 16px;
+.supportStars {
+    inset: 0;
+    opacity: 0.6;
+}
+
+.supportBody {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.supportPanels {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.supportPanel {
+    display: flex;
+    flex-direction: column;
+    min-height: 480px;
+    padding: 28px 30px;
+    border-radius: 24px;
+    background: rgba(28, 22, 66, 0.34);
+    box-shadow: inset 0 0 0 1px var(--line-d);
+}
+
+.supportLabel {
+    color: var(--gold);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.supportPanel h3 {
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 740;
+    letter-spacing: -0.02em;
+}
+
+.supportText {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    color: var(--muted-d);
     font-size: 17px;
     font-weight: 550;
+}
+
+@media (max-width: 960px) {
+    .supportPanels {
+        grid-template-columns: 1fr;
+    }
+
+    .supportPanel {
+        min-height: 320px;
+        padding: 22px;
+    }
 }

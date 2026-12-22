@@ -76,16 +76,27 @@ import styles from "../styles/HomePage.module.css";
         </div>
     </section>
 
-    <!-- 02 BUG REPORT · 밤: 게시판 준비 중 -->
-    <section class={`band band-night ${styles.bugReport}`} data-band>
-        <div class="container reveal">
-            <span class="label" id="bug-report">
-                <span>
-                    <b>02</b> Bug Report
+    <!-- 02 SUPPORT · 밤: 버그 제보와 문의. 게시판이 들어올 자리를 미리 잡아 둡니다 -->
+    <section class={`band band-full band-night ${styles.support}`} id="support" data-band>
+        <Stars class={styles.supportStars} count={34} />
+        <div class={`container ${styles.supportBody}`}>
+            <div class="band-head reveal">
+                <span class="label">
+                    <span>
+                        <b>02</b> Support
+                    </span>
                 </span>
-            </span>
-            <h2>{site.bugReport.title}</h2>
-            <p class={styles.bugReportText}>{site.bugReport.text}</p>
+                <h2>{site.support.title}</h2>
+            </div>
+            <div class={styles.supportPanels}>
+                {site.support.items.map((item) => (
+                    <article class={`${styles.supportPanel} reveal`} id={item.id}>
+                        <span class={styles.supportLabel}>{item.label}</span>
+                        <h3>{item.title}</h3>
+                        <p class={styles.supportText}>{item.text}</p>
+                    </article>
+                ))}
+            </div>
         </div>
     </section>
 
