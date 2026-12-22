@@ -3,6 +3,7 @@ import DownloadButton from "./DownloadButton.astro";
 import ReleaseList from "./ReleaseList.astro";
 import ScreenshotSlider from "./ScreenshotSlider.astro";
 import Stars from "./Stars.astro";
+import SupportBoard from "./SupportBoard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import type { ProjectDetail } from "../data/site";
 import { site } from "../data/site";
@@ -29,10 +30,10 @@ const detailNumber = nextNumber();
 const screensNumber = images.length > 0 ? nextNumber() : null;
 const updatesNumber = nextNumber();
 const shareNumber = nextNumber();
-const bugNumber = nextNumber();
+const supportNumber = nextNumber();
 ---
 
-<BaseLayout title={name} description={summary} closingNumber={bugNumber}>
+<BaseLayout title={name} description={summary}>
     <!-- 노을: 소개와 다운로드 -->
     <section class={`band band-sunset ${styles.intro}`} data-band>
         <div class={`container ${styles.introRow}`}>
@@ -116,4 +117,7 @@ const bugNumber = nextNumber();
             </div>
         </div>
     </section>
+
+    <!-- 맨 아래 밤바다: 버그 제보와 문의 두 칸 -->
+    <SupportBoard slot="closing" number={supportNumber} />
 </BaseLayout>

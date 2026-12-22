@@ -2,6 +2,7 @@
 import CollaborationContact from "../components/CollaborationContact.astro";
 import GitHubActivity from "../components/GitHubActivity.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import SupportBoard from "../components/SupportBoard.astro";
 import Stars from "../components/Stars.astro";
 import Water from "../components/Water.astro";
 import { projects } from "../data/projects";
@@ -81,23 +82,7 @@ import styles from "../styles/HomePage.module.css";
     <section class={`band band-full band-night ${styles.support}`} id="support" data-band>
         <Stars class={styles.supportStars} count={34} />
         <div class={`container ${styles.supportBody}`}>
-            <div class="band-head reveal">
-                <span class="label">
-                    <span>
-                        <b>02</b> Support
-                    </span>
-                </span>
-                <h2>{site.support.title}</h2>
-            </div>
-            <div class={styles.supportPanels}>
-                {site.support.items.map((item) => (
-                    <article class={`${styles.supportPanel} reveal`} id={item.id}>
-                        <span class={styles.supportLabel}>{item.label}</span>
-                        <h3>{item.title}</h3>
-                        <p class={styles.supportText}>{item.text}</p>
-                    </article>
-                ))}
-            </div>
+            <SupportBoard number="02" />
         </div>
     </section>
 
