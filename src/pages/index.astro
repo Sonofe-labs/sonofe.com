@@ -1,4 +1,5 @@
 ---
+import CollaborationContact from "../components/CollaborationContact.astro";
 import GitHubActivity from "../components/GitHubActivity.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Stars from "../components/Stars.astro";
@@ -100,8 +101,16 @@ import styles from "../styles/HomePage.module.css";
         </div>
     </section>
 
-    <!-- 03 GITHUB · 맨 아래 밤바다: 프로필 주소와 최근 1년 기여 달력 -->
-    <GitHubActivity slot="closing" number="03" />
+    <!-- 03 GITHUB · 밤: 프로필 주소와 최근 1년 기여 달력 -->
+    <section class={`band band-night ${styles.github}`} data-band>
+        <Stars class={styles.githubStars} count={22} />
+        <div class="container">
+            <GitHubActivity number="03" />
+        </div>
+    </section>
+
+    <!-- 04 COLLABORATION · 맨 아래 밤바다: 협업 제안과 메일 보내기 -->
+    <CollaborationContact slot="closing" number="04" />
 </BaseLayout>
 
 <script>

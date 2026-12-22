@@ -266,3 +266,13 @@
         padding: 22px;
     }
 }
+
+/* ---------- GitHub(밤) ---------- */
+.githubStars {
+    inset: 0;
+    opacity: 0.5;
+}
+
+.github :global(.container) {
+    position: relative;
+}

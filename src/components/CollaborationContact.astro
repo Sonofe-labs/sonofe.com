@@ -1,0 +1,99 @@
+---
+// 협업 제안: 메일 보내기 버튼과 작성 모달. 실제 발송은 아직 붙이지 않았습니다.
+// 나중에 메일 보내기(임시 메일 등)를 붙일 때는 아래 스크립트의 submit 처리만 바꾸면 됩니다.
+import { site } from "../data/site";
+import styles from "./CollaborationContact.module.css";
+
+interface Props {
+    /** 구간 라벨 번호 */
+    number: string;
+}
+
+const { number } = Astro.props;
+const text = site.collaboration;
+---
+
+<div class={styles.collab} id="collaboration">
+    <span class="label">
+        <span>
+            <b>{number}</b> Collaboration
+        </span>
+    </span>
+    <h2>{text.title}</h2>
+    <div class={styles.lead}>{text.lead}</div>
+    <button class={`pill pill-lg ${styles.open}`} type="button" data-collab-open>
+        {text.button}
+        <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M1.5 3.5h11v7h-11zM1.5 3.5 7 8l5.5-4.5"></path>
+        </svg>
+    </button>
+
+    <dialog class={styles.dialog} aria-labelledby="collab-title" data-collab-dialog>
+        <form class={styles.form} data-collab-form>
+            <div class={styles.dialogHead}>
+                <h3 id="collab-title">{text.formTitle}</h3>
+                <button class={styles.close} type="button" aria-label="닫기" data-collab-close>
+                    <svg viewBox="0 0 14 14" aria-hidden="true">
+                        <path d="M3 3l8 8M11 3l-8 8"></path>
+                    </svg>
+                </button>
+            </div>
+            <label class={styles.field}>
+                <span>
+                    이름 <em>(선택)</em>
+                </span>
+                <input name="name" type="text" maxlength="40" autocomplete="name" />
+            </label>
+            <label class={styles.field}>
+                <span>회신 받을 이메일</span>
+                <input name="email" type="email" maxlength="120" autocomplete="email" required />
+            </label>
+            <label class={styles.field}>
+                <span>제목</span>
+                <input name="subject" type="text" maxlength="100" required />
+            </label>
+            <label class={styles.field}>
+                <span>내용</span>
+                <textarea name="message" rows="6" maxlength="2000" required></textarea>
+            </label>
+            <div class={styles.status} role="status" data-collab-status></div>
+            <div class={styles.actions}>
+                <button class="pill pill-line" type="button" data-collab-close>
+                    취소
+                </button>
+                <button class={`pill ${styles.send}`} type="submit">
+                    보내기
+                </button>
+            </div>
+        </form>
+    </dialog>
+</div>
+
+<script>
+    const NOT_READY_TEXT = "아직 메일을 보낼 수 없어요. 곧 열릴 예정이에요.";
+
+    for (const root of document.querySelectorAll<HTMLElement>("#collaboration")) {
+        const dialog = root.querySelector<HTMLDialogElement>("[data-collab-dialog]")!;
+        const form = root.querySelector<HTMLFormElement>("[data-collab-form]")!;
+        const status = root.querySelector<HTMLElement>("[data-collab-status]")!;
+
+        root.querySelector("[data-collab-open]")?.addEventListener("click", () => {
+            status.textContent = "";
+            dialog.showModal();
+        });
+        for (const button of root.querySelectorAll("[data-collab-close]")) {
+            button.addEventListener("click", () => dialog.close());
+        }
+        // 모달 바깥(어두운 배경)을 누르면 닫습니다
+        dialog.addEventListener("click", (event) => {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
+        // 발송 기능을 붙이기 전까지는 보내지 않고 안내만 합니다
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            status.textContent = NOT_READY_TEXT;
+        });
+    }
+</script>
