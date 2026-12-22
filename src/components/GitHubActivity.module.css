@@ -1,0 +1,187 @@
+/* 밤 구간 위의 GitHub 기여 달력. 칸 색은 밤에서 노을, 골드로 밝아집니다. */
+.stars {
+    inset: 0;
+    opacity: 0.5;
+}
+
+.head {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.title {
+    margin-top: 14px;
+    font-family: var(--display);
+    font-size: clamp(56px, 9vw, 120px);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+}
+
+.url {
+    margin-top: 18px;
+    color: var(--muted-d);
+    font-family: var(--mono);
+    font-size: 15px;
+}
+
+.more {
+    --pill-bg: var(--sun);
+    --pill-fg: var(--ink);
+
+    margin-top: 36px;
+}
+
+.card {
+    position: relative;
+    padding: 36px 40px 28px;
+    border-radius: 24px;
+    background: rgba(28, 22, 66, 0.34);
+    box-shadow: inset 0 0 0 1px var(--line-d);
+}
+
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.total {
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.total b {
+    margin-right: 10px;
+    font-family: var(--display);
+    font-size: clamp(44px, 5.4vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.stats {
+    display: flex;
+    gap: 28px;
+    margin: 0;
+    color: var(--muted-d);
+    font-size: 15px;
+}
+
+.stats div {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+}
+
+.stats dd {
+    margin: 0;
+    color: var(--on-dark);
+    font-family: var(--mono);
+    font-weight: 700;
+}
+
+/* 좁은 화면에서는 달력을 가로로 밀어서 봅니다 */
+.scroll {
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: 28px repeat(var(--weeks), minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 4px;
+    min-width: 720px;
+}
+
+.month {
+    grid-row: 1;
+    padding-bottom: 6px;
+    color: var(--muted-d);
+    font-family: var(--mono);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.weekday {
+    grid-column: 1;
+    align-self: center;
+    color: var(--muted-d);
+    font-size: 12px;
+    line-height: 1;
+}
+
+.cell {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 4px;
+}
+
+.level0 {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.level1 {
+    background: #4f4296;
+}
+
+.level2 {
+    background: #8559a8;
+}
+
+.level3 {
+    background: #cc6e8e;
+}
+
+.level4 {
+    background: var(--gold);
+}
+
+.foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 22px;
+    color: var(--muted-d);
+    font-size: 13.5px;
+}
+
+.legend {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.legend .cell {
+    width: 13px;
+    margin-inline: 1px;
+}
+
+.empty {
+    color: var(--muted-d);
+}
+
+@media (max-width: 960px) {
+    .head {
+        margin-bottom: 28px;
+    }
+
+    .more {
+        margin-top: 0;
+    }
+
+    .card {
+        padding: 24px 20px 20px;
+    }
+}

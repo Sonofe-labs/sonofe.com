@@ -13,6 +13,11 @@ export const site = {
     meaning: "sogno felice · 행복한 꿈",
     lead: "행복한 꿈을 만들어갑니다.",
     sub: "Sonofe가 만드는 프로젝트를 한곳에 모았습니다.",
+    // 홈의 GitHub 구간: 기여 달력은 이 계정의 공개 프로필에서 읽습니다.
+    github: {
+        login: "sonofe",
+        url: "https://github.com/sonofe",
+    },
     // 게시판은 만드는 중이라 우선 안내 문구만 둡니다.
     bugReport: {
         title: "버그 제보",
