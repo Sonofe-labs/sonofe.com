@@ -15,6 +15,17 @@ export const site = {
         { label: "개인정보처리방침", href: "/privacy" },
         { label: "이용약관", href: "/terms" },
     ],
+    // secretary.ai 소개(Detail). 문구는 여기서 바꿉니다.
+    secretaryDetail: {
+        title: "앱 소개",
+        lead: "secretary.ai는 내 PC에서 실행하는 AI 비서예요. 이름과 말투를 정해 두면, 지난 이야기를 기억하며 이어서 대화해요.",
+        features: [
+            { title: "나만의 비서", text: "이름, 말투(페르소나), 프로필 이미지를 직접 정해요." },
+            { title: "기억하는 대화", text: "지난 대화를 정리해 기념일과 함께한 일을 기억해요." },
+            { title: "내 PC에 저장", text: "대화와 설정은 내 PC에 저장되고, API 키는 암호화해서 보관해요." },
+            { title: "알아서 업데이트", text: "앱을 켤 때마다 새 버전을 확인해 가볍게 바꿔 끼워요." },
+        ],
+    },
     shareBoard: {
         title: "공유 게시판",
         text: "준비 중입니다.",
