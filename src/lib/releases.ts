@@ -3,7 +3,7 @@ const RELEASES_URL = "https://api.github.com/repos/Sonofe-labs/secretary.ai-rele
 type GitHubRelease = {
     tag_name: string;
     name: string | null;
-    body: string | null;
+    body_html?: string | null;
     published_at: string;
     draft: boolean;
     prerelease: boolean;
@@ -13,7 +13,8 @@ type GitHubRelease = {
 export type Release = {
     version: string;
     title: string;
-    notes: string;
+    /** GitHub가 마크다운을 안전한 HTML로 바꿔 준 릴리스 글 */
+    notesHtml: string;
     publishedAt: Date;
     installer: { url: string; sizeMb: number } | null;
 };
@@ -23,7 +24,7 @@ function toRelease(release: GitHubRelease): Release {
     return {
         version: release.tag_name,
         title: release.name || release.tag_name,
-        notes: release.body?.trim() ?? "",
+        notesHtml: release.body_html?.trim() ?? "",
         publishedAt: new Date(release.published_at),
         installer: installer
             ? { url: installer.browser_download_url, sizeMb: Math.round(installer.size / 1024 / 1024) }
@@ -39,7 +40,10 @@ export async function getReleases(): Promise<Release[]> {
     }
     const token = import.meta.env.GITHUB_TOKEN;
     const response = await fetch(RELEASES_URL, {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        headers: {
+            Accept: "application/vnd.github.html+json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
     });
     if (!response.ok) {
         if (import.meta.env.DEV) {

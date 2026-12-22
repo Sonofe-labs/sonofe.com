@@ -41,11 +41,149 @@
     line-height: 1;
 }
 
+/* 릴리스 글: GitHub가 마크다운을 HTML로 바꿔 준 것이라 태그에 직접 스타일을 줍니다 */
 .notes {
     margin-top: 10px;
     font-size: 15.5px;
     line-height: 1.8;
-    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.notes > :global(:first-child) {
+    margin-top: 0;
+}
+
+.notes :global(p),
+.notes :global(ul),
+.notes :global(ol),
+.notes :global(pre),
+.notes :global(blockquote),
+.notes :global(table) {
+    margin: 0 0 12px;
+}
+
+.notes :global(h1),
+.notes :global(h2),
+.notes :global(h3),
+.notes :global(h4) {
+    margin: 20px 0 8px;
+    font-size: 16.5px;
+    font-weight: 740;
+    letter-spacing: -0.01em;
+}
+
+.notes :global(ul),
+.notes :global(ol) {
+    padding-left: 22px;
+}
+
+.notes :global(li + li) {
+    margin-top: 4px;
+}
+
+.notes :global(ul.contains-task-list) {
+    padding-left: 4px;
+    list-style: none;
+}
+
+.notes :global(a) {
+    color: var(--coral);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.notes :global(code) {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(37, 31, 66, 0.07);
+    font-family: var(--mono);
+    font-size: 0.9em;
+}
+
+.notes :global(pre) {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(37, 31, 66, 0.07);
+    overflow-x: auto;
+}
+
+.notes :global(pre code) {
+    padding: 0;
+    background: none;
+}
+
+.notes :global(blockquote) {
+    padding-left: 14px;
+    border-left: 3px solid var(--line);
+    color: var(--muted);
+}
+
+.notes :global(img) {
+    border-radius: 10px;
+}
+
+.notes > :global(:last-child) {
+    margin-bottom: 0;
+}
+
+/* ---------- 이전 업데이트의 한 항목: 버전과 날짜만 보이고 +를 누르면 펼쳐집니다 ---------- */
+.entry {
+    border-top: 1px solid var(--line);
+}
+
+.summary {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+    list-style: none;
+}
+
+details > .summary {
+    cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+    display: none;
+}
+
+.fold[open] > .notes {
+    padding-bottom: 22px;
+}
+
+.plus {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--line);
+    transition:
+        background 0.2s,
+        color 0.2s,
+        transform 0.3s;
+}
+
+.plus svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.summary:hover .plus,
+.fold[open] .plus {
+    background: var(--coral);
+    box-shadow: none;
+    color: #fff;
+}
+
+.fold[open] .plus {
+    transform: rotate(45deg);
 }
 
 /* ---------- 이전 업데이트: 꺾쇠를 눌러 펼칩니다 ---------- */
@@ -161,7 +299,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .chevron {
+    .chevron,
+    .plus {
         transition: none;
     }
 }

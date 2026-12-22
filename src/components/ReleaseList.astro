@@ -25,7 +25,7 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZon
                     {dateFormat.format(latest.publishedAt)}
                 </time>
             </div>
-            {latest.notes && <p class={styles.notes}>{latest.notes}</p>}
+            {latest.notesHtml && <div class={styles.notes} set:html={latest.notesHtml} />}
         </article>
 
         {older.length > 0 && (
@@ -42,14 +42,34 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZon
                 </summary>
                 <ol class={styles.list}>
                     {older.map((release, index) => (
-                        <li class={styles.item} data-page={Math.floor(index / PAGE_SIZE)}>
-                            <div class={styles.head}>
-                                <h3>{release.title}</h3>
-                                <time class={styles.date} datetime={release.publishedAt.toISOString()}>
-                                    {dateFormat.format(release.publishedAt)}
-                                </time>
-                            </div>
-                            {release.notes && <p class={styles.notes}>{release.notes}</p>}
+                        <li class={styles.entry} data-page={Math.floor(index / PAGE_SIZE)}>
+                            {release.notesHtml ? (
+                                <details class={styles.fold}>
+                                    <summary class={styles.summary}>
+                                        <span class={styles.head}>
+                                            <h3>{release.title}</h3>
+                                            <time class={styles.date} datetime={release.publishedAt.toISOString()}>
+                                                {dateFormat.format(release.publishedAt)}
+                                            </time>
+                                        </span>
+                                        <span class={styles.plus} aria-hidden="true">
+                                            <svg viewBox="0 0 14 14">
+                                                <path d="M7 2v10M2 7h10" />
+                                            </svg>
+                                        </span>
+                                    </summary>
+                                    <div class={styles.notes} set:html={release.notesHtml} />
+                                </details>
+                            ) : (
+                                <div class={styles.summary}>
+                                    <span class={styles.head}>
+                                        <h3>{release.title}</h3>
+                                        <time class={styles.date} datetime={release.publishedAt.toISOString()}>
+                                            {dateFormat.format(release.publishedAt)}
+                                        </time>
+                                    </span>
+                                </div>
+                            )}
                         </li>
                     ))}
                 </ol>
