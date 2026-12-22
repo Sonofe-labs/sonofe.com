@@ -101,12 +101,21 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZon
 
 <script>
     // 이전 업데이트의 쪽 이동. 스크립트가 꺼져 있으면 펼쳤을 때 전부 보입니다.
-    for (const root of document.querySelectorAll<HTMLElement>("[data-releases]")) {
+    for (const root of document.querySelectorAll<HTMLDetailsElement>("[data-releases]")) {
         const items = [...root.querySelectorAll<HTMLElement>("[data-page]")];
         const numbers = [...root.querySelectorAll<HTMLButtonElement>("[data-go]")];
         const steps = [...root.querySelectorAll<HTMLButtonElement>("[data-step]")];
         const last = numbers.length - 1;
         let current = 0;
+
+        // 이전 업데이트 목록을 닫으면 안에서 펼쳐 둔 항목도 모두 접습니다
+        root.addEventListener("toggle", () => {
+            if (!root.open) {
+                for (const fold of root.querySelectorAll<HTMLDetailsElement>("details[open]")) {
+                    fold.open = false;
+                }
+            }
+        });
 
         const show = (page: number) => {
             current = Math.min(Math.max(page, 0), Math.max(last, 0));
