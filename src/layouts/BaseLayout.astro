@@ -44,13 +44,19 @@ const pageTitle = title ? `${title} · Sonofe` : "Sonofe";
         <main>
             <slot />
         </main>
-        <!-- 모든 페이지의 맨 아래: 버그 제보(게시판 준비 중) -->
+        <!-- 모든 페이지의 맨 아래 구간. 기본은 버그 제보이고, 페이지가 closing 슬롯을 주면 그 내용으로 바꿉니다(홈은 GitHub). -->
         <Horizon full={fullClosing}>
-            <span class="label" id="bug-report">
-                <span>{closingNumber && <b>{closingNumber}</b>} Bug Report</span>
-            </span>
-            <h2>{site.bugReport.title}</h2>
-            <p>{site.bugReport.text}</p>
+            {Astro.slots.has("closing") ? (
+                <slot name="closing" />
+            ) : (
+                <>
+                    <span class="label" id="bug-report">
+                        <span>{closingNumber && <b>{closingNumber}</b>} Bug Report</span>
+                    </span>
+                    <h2>{site.bugReport.title}</h2>
+                    <p>{site.bugReport.text}</p>
+                </>
+            )}
         </Horizon>
         <ScrollTop />
     </body>

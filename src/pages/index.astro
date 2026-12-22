@@ -9,7 +9,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import styles from "../styles/HomePage.module.css";
 ---
 
-<BaseLayout fullClosing closingNumber="03">
+<BaseLayout fullClosing>
     <!-- 00 INTRO · 노을: 해가 지는 바다가 배경이고, 바다는 아래로 갈수록 깊어지고 다음 구간이 그 색을 이어받습니다 -->
     <section class={`band band-full ${styles.intro}`} data-band data-sea>
         <div class={`container ${styles.introBody}`}>
@@ -76,8 +76,21 @@ import styles from "../styles/HomePage.module.css";
         </div>
     </section>
 
-    <!-- 02 GITHUB · 밤: 프로필 주소와 최근 1년 기여 달력 -->
-    <GitHubActivity number="02" />
+    <!-- 02 BUG REPORT · 밤: 게시판 준비 중 -->
+    <section class={`band band-night ${styles.bugReport}`} data-band>
+        <div class="container reveal">
+            <span class="label" id="bug-report">
+                <span>
+                    <b>02</b> Bug Report
+                </span>
+            </span>
+            <h2>{site.bugReport.title}</h2>
+            <p class={styles.bugReportText}>{site.bugReport.text}</p>
+        </div>
+    </section>
+
+    <!-- 03 GITHUB · 맨 아래 밤바다: 프로필 주소와 최근 1년 기여 달력 -->
+    <GitHubActivity slot="closing" number="03" />
 </BaseLayout>
 
 <script>

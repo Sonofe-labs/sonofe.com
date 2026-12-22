@@ -1,7 +1,7 @@
 /* 밤 구간 위의 GitHub 기여 달력. 칸 색은 밤에서 노을, 골드로 밝아집니다. */
-.stars {
-    inset: 0;
-    opacity: 0.5;
+/* 밤바다 구간의 본문은 왼쪽 정렬된 세로 묶음이라 폭을 직접 채웁니다 */
+.github {
+    width: 100%;
 }
 
 .head {
@@ -9,22 +9,13 @@
     display: flex;
     flex-wrap: wrap;
     gap: 24px;
-    align-items: flex-start;
+    align-items: flex-end;
     justify-content: space-between;
-    margin-bottom: 40px;
-}
-
-.title {
-    margin-top: 14px;
-    font-family: var(--display);
-    font-size: clamp(56px, 9vw, 120px);
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 1;
+    margin-bottom: 32px;
 }
 
 .url {
-    margin-top: 18px;
+    margin-top: 12px;
     color: var(--muted-d);
     font-family: var(--mono);
     font-size: 15px;
@@ -33,8 +24,6 @@
 .more {
     --pill-bg: var(--sun);
     --pill-fg: var(--ink);
-
-    margin-top: 36px;
 }
 
 .card {
@@ -175,10 +164,6 @@
 @media (max-width: 960px) {
     .head {
         margin-bottom: 28px;
-    }
-
-    .more {
-        margin-top: 0;
     }
 
     .card {

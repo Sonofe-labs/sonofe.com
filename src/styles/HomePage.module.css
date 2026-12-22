@@ -195,3 +195,14 @@
         display: none;
     }
 }
+
+/* 버그 제보: 프로젝트와 GitHub 사이의 짧은 밤 구간 */
+.bugReport:global(.band) {
+    padding-bottom: 40px;
+}
+
+.bugReportText {
+    margin-top: 16px;
+    font-size: 17px;
+    font-weight: 550;
+}
