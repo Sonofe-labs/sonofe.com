@@ -13,6 +13,26 @@ export const site = {
     meaning: "sogno felice · 행복한 꿈",
     lead: "행복한 꿈을 만들어갑니다.",
     sub: "Sonofe가 만드는 프로젝트를 한곳에 모았습니다.",
+    // 홈의 버그 제보·문의 구간. 두 칸 모두 게시판이 들어올 자리를 미리 잡아 둡니다.
+    support: {
+        title: "버그 제보 · 문의",
+        items: [
+            { id: "bug-report", label: "Bug Report", title: "버그 제보", text: "준비 중입니다." },
+            { id: "contact", label: "Contact", title: "문의", text: "준비 중입니다." },
+        ],
+    },
+    // 홈 맨 아래의 협업 제안. 메일 발송은 아직 붙이지 않았습니다.
+    collaboration: {
+        title: "협업 제안",
+        lead: "함께 만들고 싶은 프로젝트나 제안이 있다면 알려 주세요.",
+        button: "메일 보내기",
+        formTitle: "협업 제안 보내기",
+    },
+    // 홈의 GitHub 구간: 기여 달력은 이 계정의 공개 프로필에서 읽습니다.
+    github: {
+        login: "sonofe",
+        url: "https://github.com/sonofe",
+    },
     // 게시판은 만드는 중이라 우선 안내 문구만 둡니다.
     bugReport: {
         title: "버그 제보",

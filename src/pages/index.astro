@@ -1,5 +1,8 @@
 ---
+import CollaborationContact from "../components/CollaborationContact.astro";
+import GitHubActivity from "../components/GitHubActivity.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import SupportBoard from "../components/SupportBoard.astro";
 import Stars from "../components/Stars.astro";
 import Water from "../components/Water.astro";
 import { projects } from "../data/projects";
@@ -8,7 +11,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import styles from "../styles/HomePage.module.css";
 ---
 
-<BaseLayout fullClosing closingNumber="02">
+<BaseLayout fullClosing>
     <!-- 00 INTRO · 노을: 해가 지는 바다가 배경이고, 바다는 아래로 갈수록 깊어지고 다음 구간이 그 색을 이어받습니다 -->
     <section class={`band band-full ${styles.intro}`} data-band data-sea>
         <div class={`container ${styles.introBody}`}>
@@ -74,6 +77,25 @@ import styles from "../styles/HomePage.module.css";
             </ol>
         </div>
     </section>
+
+    <!-- 02 SUPPORT · 밤: 버그 제보와 문의. 게시판이 들어올 자리를 미리 잡아 둡니다 -->
+    <section class={`band band-full band-night ${styles.support}`} id="support" data-band>
+        <Stars class={styles.supportStars} count={34} />
+        <div class={`container ${styles.supportBody}`}>
+            <SupportBoard number="02" />
+        </div>
+    </section>
+
+    <!-- 03 GITHUB · 밤: 프로필 주소와 최근 1년 기여 달력 -->
+    <section class={`band band-night ${styles.github}`} data-band>
+        <Stars class={styles.githubStars} count={22} />
+        <div class="container">
+            <GitHubActivity number="03" />
+        </div>
+    </section>
+
+    <!-- 04 COLLABORATION · 맨 아래 밤바다: 협업 제안과 메일 보내기 -->
+    <CollaborationContact slot="closing" number="04" />
 </BaseLayout>
 
 <script>

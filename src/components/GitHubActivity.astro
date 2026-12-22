@@ -1,0 +1,106 @@
+---
+// 홈의 GitHub 구간 내용: 프로필 주소와 최근 1년 기여 달력. 감싸는 구간은 페이지가 정합니다.
+import { site } from "../data/site";
+import { getContributions } from "../lib/contributions";
+import styles from "./GitHubActivity.module.css";
+
+interface Props {
+    /** 구간 라벨 번호 */
+    number: string;
+}
+
+const { number } = Astro.props;
+const { login, url } = site.github;
+const contributions = await getContributions(login);
+const WEEKDAY_LABELS = ["", "월", "", "수", "", "금", ""];
+const LEVELS = [0, 1, 2, 3, 4];
+const countFormat = new Intl.NumberFormat("ko-KR");
+---
+
+<div class={styles.github} id="github">
+    <div class={`${styles.head} reveal`}>
+        <div>
+            <span class="label">
+                <span>
+                    <b>{number}</b> GitHub
+                </span>
+            </span>
+            <h2>GitHub</h2>
+            <div class={styles.url}>{url.replace("https://", "")}</div>
+        </div>
+        <a class={`pill pill-lg ${styles.more}`} href={url} target="_blank" rel="noopener noreferrer">
+            자세히 보기
+            <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true">
+                <path d="M2 12 12 2M4 2h8v8"></path>
+            </svg>
+        </a>
+    </div>
+
+    <div class={`${styles.card} reveal`}>
+        {contributions ? (
+            <>
+                <div class={styles.summary}>
+                    <div class={styles.total}>
+                        <b>{countFormat.format(contributions.total)}</b> 최근 1년 기여
+                    </div>
+                    <dl class={styles.stats}>
+                        <div>
+                            <dt>활동한 날</dt>
+                            <dd>{contributions.activeDays}일</dd>
+                        </div>
+                        <div>
+                            <dt>하루 최다</dt>
+                            <dd>{contributions.maxCount}건</dd>
+                        </div>
+                    </dl>
+                </div>
+                <div class={styles.scroll}>
+                    <div
+                        class={styles.calendar}
+                        style={`--weeks:${contributions.weeks.length}`}
+                        role="img"
+                        aria-label={`최근 1년 기여 ${contributions.total}건, 활동한 날 ${contributions.activeDays}일`}
+                    >
+                        {contributions.months.map((month) => (
+                            <span class={styles.month} style={`grid-column:${month.week + 2}`}>
+                                {month.label}
+                            </span>
+                        ))}
+                        {WEEKDAY_LABELS.map((label, row) =>
+                            label ? (
+                                <span class={styles.weekday} style={`grid-row:${row + 2}`}>
+                                    {label}
+                                </span>
+                            ) : null,
+                        )}
+                        {contributions.weeks.map((week, column) =>
+                            week.map((day, row) =>
+                                day ? (
+                                    <i
+                                        class={`${styles.cell} ${styles[`level${day.level}`]}`}
+                                        style={`grid-column:${column + 2};grid-row:${row + 2}`}
+                                        title={`${day.date} · ${day.count}건`}
+                                    />
+                                ) : null,
+                            ),
+                        )}
+                    </div>
+                </div>
+                <div class={styles.foot}>
+                    <span>
+                        {contributions.start} ~ {contributions.end}
+                    </span>
+                    <span class={styles.legend} aria-hidden="true">
+                        적음
+                        {LEVELS.map((level) => (
+                            <i class={`${styles.cell} ${styles[`level${level}`]}`} />
+                        ))}
+                        많음
+                    </span>
+                </div>
+            </>
+        ) : (
+            <div class={styles.empty}>기여 기록을 불러오지 못했어요.</div>
+        )}
+    </div>
+</div>

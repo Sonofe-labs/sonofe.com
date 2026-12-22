@@ -195,3 +195,31 @@
         display: none;
     }
 }
+
+/* ---------- 버그 제보·문의(밤) ---------- */
+/* 화면 한 장을 채우고, 두 칸에 게시판이 들어올 자리를 잡아 둡니다. 글이 길어지면 그만큼 늘어납니다. */
+.support:global(.band) {
+    padding-bottom: 80px;
+}
+
+.supportStars {
+    inset: 0;
+    opacity: 0.6;
+}
+
+.supportBody {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+/* ---------- GitHub(밤) ---------- */
+.githubStars {
+    inset: 0;
+    opacity: 0.5;
+}
+
+.github :global(.container) {
+    position: relative;
+}

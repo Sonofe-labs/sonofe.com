@@ -1,0 +1,33 @@
+---
+// 버그 제보와 문의 두 칸. 칸마다 게시판이 들어올 자리를 미리 잡아 둡니다.
+// 홈에서는 밤 구간 안에, 프로젝트 세부 페이지에서는 맨 아래 밤바다 구간 안에 놓입니다.
+import { site } from "../data/site";
+import styles from "./SupportBoard.module.css";
+
+interface Props {
+    /** 구간 라벨 번호 */
+    number: string;
+}
+
+const { number } = Astro.props;
+---
+
+<div class={styles.support}>
+    <div class="band-head reveal">
+        <span class="label">
+            <span>
+                <b>{number}</b> Support
+            </span>
+        </span>
+        <h2>{site.support.title}</h2>
+    </div>
+    <div class={styles.panels}>
+        {site.support.items.map((item) => (
+            <article class={`${styles.panel} reveal`} id={item.id}>
+                <span class={styles.label}>{item.label}</span>
+                <h3>{item.title}</h3>
+                <div class={styles.text}>{item.text}</div>
+            </article>
+        ))}
+    </div>
+</div>
