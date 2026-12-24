@@ -126,6 +126,39 @@
     margin-bottom: 0;
 }
 
+/* ---------- 최신 업데이트: 다섯 줄까지만 보이고 더보기로 펼칩니다 ---------- */
+.latest {
+    --more-height: 84px;
+
+    position: relative;
+    margin-top: var(--space-sm);
+}
+
+.clip > .notes {
+    margin-top: 0;
+}
+
+.latest[data-closed] .clip {
+    height: calc(var(--lines-height) + var(--more-height));
+    overflow: clip;
+}
+
+.more:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-md);
+}
+
+/* 접혀 있으면 버튼 뒤에서 위로 갈수록 옅어지는 배경이 다음 줄을 가립니다 */
+.latest[data-closed] .more {
+    position: absolute;
+    inset: auto 0 0;
+    align-items: flex-end;
+    height: calc(var(--more-height) + 14px);
+    padding-top: 0;
+    background: linear-gradient(to top, var(--card) 45%, transparent);
+}
+
 /* ---------- 이전 업데이트의 한 항목: 버전과 날짜만 보이고 +를 누르면 펼쳐집니다 ---------- */
 .entry {
     border-top: 1px solid var(--line);

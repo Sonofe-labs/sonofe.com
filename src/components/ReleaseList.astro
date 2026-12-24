@@ -25,7 +25,18 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZon
                     {dateFormat.format(latest.publishedAt)}
                 </time>
             </div>
-            {latest.notesHtml && <div class={styles.notes} set:html={latest.notesHtml} />}
+            {latest.notesHtml && (
+                <div class={styles.latest} data-latest>
+                    <div class={styles.clip} id="latest-notes" data-clip>
+                        <div class={styles.notes} set:html={latest.notesHtml} />
+                    </div>
+                    <div class={styles.more} data-more hidden>
+                        <button class="pill" type="button" aria-expanded="false" aria-controls="latest-notes">
+                            더보기
+                        </button>
+                    </div>
+                </div>
+            )}
         </article>
 
         {older.length > 0 && (
@@ -100,6 +111,69 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZon
 )}
 
 <script>
+    // 최신 업데이트는 화면에 보이는 줄로 다섯 줄까지만 보이고, 나머지는 더보기로 펼치고 접습니다.
+    // 줄바꿈은 화면 너비마다 달라서 실제 글줄의 위치를 재어 자릅니다. 스크립트가 꺼져 있으면 전부 보입니다.
+    const VISIBLE_LINES = 5;
+
+    /** 위에서 count번째 글줄의 아래 끝(요소 위쪽 기준 px). 글이 그보다 길지 않으면 null */
+    function lineEnd(element: HTMLElement, count: number) {
+        const top = element.getBoundingClientRect().top;
+        const range = document.createRange();
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const rects: DOMRect[] = [];
+        while (walker.nextNode()) {
+            range.selectNodeContents(walker.currentNode);
+            rects.push(...[...range.getClientRects()].filter((rect) => rect.width > 0));
+        }
+        rects.sort((a, b) => a.top - b.top);
+
+        // 앞줄의 가운데보다 아래에서 시작하면 새 줄로 셉니다(한 줄 안의 굵은 글씨, 코드는 같은 줄)
+        const lines: { top: number; bottom: number }[] = [];
+        for (const rect of rects) {
+            const line = lines.at(-1);
+            if (line && rect.top < (line.top + line.bottom) / 2) {
+                line.bottom = Math.max(line.bottom, rect.bottom);
+            } else {
+                lines.push({ top: rect.top, bottom: rect.bottom });
+            }
+        }
+        return lines.length > count ? Math.ceil(lines[count - 1].bottom - top) : null;
+    }
+
+    for (const root of document.querySelectorAll<HTMLElement>("[data-latest]")) {
+        const clip = root.querySelector<HTMLElement>("[data-clip]")!;
+        const notes = clip.firstElementChild as HTMLElement;
+        const more = root.querySelector<HTMLElement>("[data-more]")!;
+        const button = more.querySelector("button")!;
+        let open = false;
+
+        const render = () => {
+            const end = lineEnd(notes, VISIBLE_LINES);
+            const closed = end !== null && !open;
+            more.hidden = end === null;
+            root.toggleAttribute("data-closed", closed);
+            clip.style.setProperty("--lines-height", `${end ?? 0}px`);
+            button.setAttribute("aria-expanded", String(open));
+            button.textContent = open ? "접기" : "더보기";
+        };
+
+        const setOpen = (next: boolean) => {
+            open = next;
+            render();
+        };
+
+        button.addEventListener("click", () => {
+            setOpen(!open);
+            // 긴 글을 접으면 보던 자리가 사라지므로 업데이트 제목으로 돌아갑니다
+            if (!open && root.getBoundingClientRect().top < 0) {
+                root.closest("section")?.scrollIntoView();
+            }
+        });
+        // 가려진 줄에 있는 링크로 Tab 이동하면 펼칩니다
+        clip.addEventListener("focusin", () => setOpen(true));
+        new ResizeObserver(render).observe(notes);
+    }
+
     // 이전 업데이트의 쪽 이동. 스크립트가 꺼져 있으면 펼쳤을 때 전부 보입니다.
     for (const root of document.querySelectorAll<HTMLDetailsElement>("[data-releases]")) {
         const items = [...root.querySelectorAll<HTMLElement>("[data-page]")];
