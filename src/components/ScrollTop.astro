@@ -10,13 +10,17 @@ import styles from "./ScrollTop.module.css";
 
 <script>
     // 어느 정도 내려가면 나타나고, 누르면 맨 위로 올라갑니다. 헤더와 같은 밝기(data-tone)를 따라 색이 바뀝니다.
+    // 맨 아래에서는 푸터의 조항 링크를 가리지 않게, 푸터가 화면에 들어온 만큼 위로 올라갑니다.
     const SHOW_AFTER_PX = 400;
     const button = document.querySelector<HTMLButtonElement>("[data-scroll-top]")!;
     const header = document.querySelector<HTMLElement>("[data-header]");
+    const foot = document.querySelector<HTMLElement>("[data-foot]");
 
     function update() {
         button.toggleAttribute("data-visible", scrollY > SHOW_AFTER_PX);
         button.dataset.tone = header?.dataset.tone ?? "light";
+        const footHeight = foot ? Math.max(0, innerHeight - foot.getBoundingClientRect().top) : 0;
+        button.style.setProperty("--foot", `${footHeight}px`);
     }
 
     button.addEventListener("click", () => {
@@ -24,5 +28,6 @@ import styles from "./ScrollTop.module.css";
         scrollTo({ top: 0, behavior: isReduced ? "auto" : "smooth" });
     });
     addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
     update();
 </script>

@@ -1,19 +1,19 @@
 .intro:global(.band) {
-    padding-top: calc(var(--header-h) + 58px);
-    padding-bottom: 56px;
+    padding-top: calc(var(--header-h) + var(--space-2xl));
+    padding-bottom: var(--space-2xl);
 }
 
 .title {
-    margin-top: 14px;
-    font-size: clamp(36px, 4.6vw, 56px);
+    margin-top: var(--space-sm);
+    font-size: var(--text-h2);
     font-weight: 780;
     letter-spacing: -0.04em;
     line-height: 1.15;
 }
 
 .body:global(.band) {
-    padding-top: 32px;
-    padding-bottom: 96px;
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-3xl);
 }
 
 .stars {
@@ -24,17 +24,17 @@
 /* 배경이 어두워지는 구간이라 글자는 흰 카드 위에 놓습니다 */
 .card {
     min-height: 320px;
-    padding: 40px;
+    padding: var(--space-xl);
     border-radius: 24px;
     background: var(--card);
     box-shadow: var(--shadow);
-    font-size: 15.5px;
+    font-size: var(--text-body);
     line-height: 1.9;
 }
 
 .card :global(h2) {
-    margin: 32px 0 10px;
-    font-size: 21px;
+    margin: var(--space-lg) 0 var(--space-sm);
+    font-size: var(--text-h3);
     letter-spacing: -0.02em;
 }
 
@@ -46,17 +46,8 @@
     margin-top: 10px;
 }
 
-@media (max-width: 960px) {
-    .intro:global(.band) {
-        padding-top: calc(var(--header-h) + 38px);
-        padding-bottom: 40px;
-    }
-
-    .body:global(.band) {
-        padding-bottom: 70px;
-    }
-
+@media (max-width: 425px) {
     .card {
-        padding: 26px 22px;
+        border-radius: 18px;
     }
 }

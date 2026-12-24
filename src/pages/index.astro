@@ -5,13 +5,14 @@ import ProjectCard from "../components/ProjectCard.astro";
 import SupportBoard from "../components/SupportBoard.astro";
 import Stars from "../components/Stars.astro";
 import Water from "../components/Water.astro";
+import { homeNav } from "../data/navigation";
 import { projects } from "../data/projects";
 import { site } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import styles from "../styles/HomePage.module.css";
 ---
 
-<BaseLayout fullClosing>
+<BaseLayout nav={homeNav} fullClosing>
     <!-- 00 INTRO · 노을: 해가 지는 바다가 배경이고, 바다는 아래로 갈수록 깊어지고 다음 구간이 그 색을 이어받습니다 -->
     <section class={`band band-full ${styles.intro}`} data-band data-sea>
         <div class={`container ${styles.introBody}`}>

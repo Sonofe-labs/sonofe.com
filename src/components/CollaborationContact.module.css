@@ -1,8 +1,8 @@
 /* 맨 아래 밤바다 구간의 협업 제안 */
 .lead {
-    margin-top: 16px;
+    margin-top: var(--space-sm);
     color: #fff;
-    font-size: 17px;
+    font-size: var(--text-lead);
     font-weight: 550;
 }
 
@@ -10,7 +10,7 @@
     --pill-bg: var(--sun);
     --pill-fg: var(--ink);
 
-    margin-top: 28px;
+    margin-top: var(--space-lg);
 }
 
 /* ---------- 작성 모달 ---------- */
@@ -38,7 +38,7 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 28px;
+    padding: var(--space-lg);
 }
 
 .dialogHead {
@@ -49,7 +49,7 @@
 }
 
 .dialogHead h3 {
-    font-size: 22px;
+    font-size: var(--text-h3);
     font-weight: 740;
     letter-spacing: -0.02em;
 }

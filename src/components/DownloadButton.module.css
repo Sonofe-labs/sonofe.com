@@ -20,7 +20,7 @@
     line-height: 1;
 }
 
-@media (max-width: 639px) {
+@media (max-width: 425px) {
     .download {
         width: 100%;
     }

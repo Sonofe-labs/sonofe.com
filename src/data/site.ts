@@ -60,8 +60,4 @@ export const site = {
         lead: "준비 중입니다.",
         features: [],
     },
-    shareBoard: {
-        title: "공유 게시판",
-        text: "준비 중입니다.",
-    },
 };

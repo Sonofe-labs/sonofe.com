@@ -24,7 +24,7 @@
     align-items: flex-start;
     justify-content: center;
     padding-top: 24px;
-    padding-bottom: calc(var(--sea-h) + 48px);
+    padding-bottom: calc(var(--sea-h) + var(--space-xl));
 }
 
 .shore {
@@ -91,14 +91,15 @@
 }
 
 .title {
-    margin-top: 22px;
-    padding-bottom: 0.08em;
+    margin-top: var(--space-md);
+    /* 좁힌 글자 간격만큼 마지막 글자가 잘리지 않게 오른쪽에도 여백을 둡니다 */
+    padding: 0 0.07em 0.08em 0;
     background: var(--grad);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     font-family: var(--display);
-    font-size: clamp(60px, 12.5vw, 168px);
+    font-size: var(--text-hero);
     font-weight: 700;
     letter-spacing: -0.055em;
     line-height: 0.95;
@@ -108,9 +109,9 @@
     display: flex;
     gap: 12px;
     align-items: center;
-    margin-top: 6px;
+    margin-top: var(--space-xs);
     color: var(--muted);
-    font-size: 15px;
+    font-size: var(--text-body);
     font-weight: 600;
 }
 
@@ -122,8 +123,8 @@
 }
 
 .lead {
-    margin-top: 30px;
-    font-size: clamp(20px, 2.1vw, 25px);
+    margin-top: var(--space-lg);
+    font-size: var(--text-h3);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.45;
@@ -132,7 +133,7 @@
 
 .sub {
     max-width: 460px;
-    margin-top: 10px;
+    margin-top: var(--space-xs);
     color: var(--muted);
 }
 
@@ -141,7 +142,7 @@
     flex-wrap: wrap;
     gap: 12px;
     align-items: center;
-    margin-top: 34px;
+    margin-top: var(--space-lg);
 }
 
 .scrollHint {
@@ -182,7 +183,7 @@
     list-style: none;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 768px) {
     .intro {
         --sea-h: clamp(150px, 24vh, 220px);
     }
@@ -199,7 +200,7 @@
 /* ---------- 버그 제보·문의(밤) ---------- */
 /* 화면 한 장을 채우고, 두 칸에 게시판이 들어올 자리를 잡아 둡니다. 글이 길어지면 그만큼 늘어납니다. */
 .support:global(.band) {
-    padding-bottom: 80px;
+    padding-bottom: var(--space-3xl);
 }
 
 .supportStars {
@@ -222,4 +223,9 @@
 
 .github :global(.container) {
     position: relative;
+}
+
+.intro:global(.band) {
+    min-height: 100vh;
+    min-height: 100svh;
 }

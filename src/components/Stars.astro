@@ -28,6 +28,8 @@ const stars = Array.from({ length: count }, () => {
 <style>
     .stars {
         position: absolute;
+        /* 가장자리의 별이 화면 밖으로 나가 가로 스크롤이 생기지 않게 합니다 */
+        overflow: hidden;
         pointer-events: none;
     }
 

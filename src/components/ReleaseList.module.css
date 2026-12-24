@@ -5,7 +5,7 @@
 }
 
 .item {
-    padding: 22px 0;
+    padding: var(--space-md) 0;
     border-top: 1px solid var(--line);
 }
 
@@ -17,7 +17,7 @@
 }
 
 .head h3 {
-    font-size: 19px;
+    font-size: var(--text-h4);
     font-weight: 740;
     letter-spacing: -0.02em;
 }
@@ -43,8 +43,8 @@
 
 /* 릴리스 글: GitHub가 마크다운을 HTML로 바꿔 준 것이라 태그에 직접 스타일을 줍니다 */
 .notes {
-    margin-top: 10px;
-    font-size: 15.5px;
+    margin-top: var(--space-sm);
+    font-size: var(--text-body);
     line-height: 1.8;
     overflow-wrap: anywhere;
 }
@@ -59,15 +59,15 @@
 .notes :global(pre),
 .notes :global(blockquote),
 .notes :global(table) {
-    margin: 0 0 12px;
+    margin: 0 0 var(--space-sm);
 }
 
 .notes :global(h1),
 .notes :global(h2),
 .notes :global(h3),
 .notes :global(h4) {
-    margin: 20px 0 8px;
-    font-size: 16.5px;
+    margin: var(--space-md) 0 var(--space-xs);
+    font-size: var(--text-h4);
     font-weight: 740;
     letter-spacing: -0.01em;
 }
@@ -124,6 +124,39 @@
 
 .notes > :global(:last-child) {
     margin-bottom: 0;
+}
+
+/* ---------- 최신 업데이트: 다섯 줄까지만 보이고 더보기로 펼칩니다 ---------- */
+.latest {
+    --more-height: 84px;
+
+    position: relative;
+    margin-top: var(--space-sm);
+}
+
+.clip > .notes {
+    margin-top: 0;
+}
+
+.latest[data-closed] .clip {
+    height: calc(var(--lines-height) + var(--more-height));
+    overflow: clip;
+}
+
+.more:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-md);
+}
+
+/* 접혀 있으면 버튼 뒤에서 위로 갈수록 옅어지는 배경이 다음 줄을 가립니다 */
+.latest[data-closed] .more {
+    position: absolute;
+    inset: auto 0 0;
+    align-items: flex-end;
+    height: calc(var(--more-height) + 14px);
+    padding-top: 0;
+    background: linear-gradient(to top, var(--card) 45%, transparent);
 }
 
 /* ---------- 이전 업데이트의 한 항목: 버전과 날짜만 보이고 +를 누르면 펼쳐집니다 ---------- */
@@ -197,7 +230,7 @@ details > .summary {
     align-items: center;
     justify-content: space-between;
     padding: 16px 0;
-    font-size: 15px;
+    font-size: var(--text-body);
     font-weight: 700;
     list-style: none;
     cursor: pointer;

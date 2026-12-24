@@ -8,17 +8,21 @@ import styles from "./Horizon.module.css";
 interface Props {
     /** 화면 한 장을 채웁니다(홈). */
     full?: boolean;
+    /** 내용 없이 풍경만 낮게 보입니다. */
+    sceneOnly?: boolean;
 }
 
-const { full = false } = Astro.props;
+const { full = false, sceneOnly = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class:list={[styles.horizon, full && styles.full]} data-band>
+<footer class:list={[styles.horizon, full && styles.full, sceneOnly && styles.sceneOnly]} data-band>
     <Stars class={styles.stars} count={40} />
-    <div class={`container ${styles.body}`}>
-        <slot />
-    </div>
+    {!sceneOnly && (
+        <div class={`container ${styles.body}`}>
+            <slot />
+        </div>
+    )}
     <div class={styles.shore} aria-hidden="true">
         <div class={styles.moon}></div>
         <div class={styles.sea}>
@@ -63,7 +67,7 @@ const year = new Date().getFullYear();
             </div>
         </div>
     </div>
-    <div class={styles.foot}>
+    <div class={styles.foot} data-foot>
         <div class={`container ${styles.footRow}`}>
             <span>© {year} Sonofe</span>
             <nav class={styles.policies} aria-label="조항">

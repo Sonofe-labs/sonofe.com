@@ -1,4 +1,5 @@
 /* 스크롤이 시간의 흐름입니다: 노을 → 밤 → 달이 뜬 밤바다. 색은 여기 변수로만 씁니다. */
+/* 화면 너비 기준은 두 개만 씁니다: 태블릿 max-width 768px, 휴대폰 max-width 425px */
 :root {
     color-scheme: light;
 
@@ -55,15 +56,75 @@
     --display: "Outfit", "Pretendard Variable", Pretendard, sans-serif;
     --mono: ui-monospace, "SF Mono", Consolas, monospace;
 
+    /* 글자 크기: 화면 너비 기준마다 고정값입니다. 버튼, 입력칸, 작은 라벨은 여기에 넣지 않습니다 */
+    --text-hero: 160px;
+    --text-title: 96px;
+    --text-h2: 52px;
+    --text-h2-small: 38px;
+    --text-h3: 23px;
+    --text-h4: 18px;
+    --text-lead: 18px;
+    --text-body: 16px;
+    --text-small: 14.5px;
+
+    /* 요소 사이 간격: 글자 크기처럼 기준마다 고정값입니다 */
+    --space-xs: 8px;
+    --space-sm: 14px;
+    --space-md: 20px;
+    --space-lg: 28px;
+    --space-xl: 44px;
+    --space-2xl: 58px;
+    --space-3xl: 84px;
+
     --header-h: 72px;
     --page: 1160px;
     --gutter: 36px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 768px) {
     :root {
+        --text-hero: 96px;
+        --text-title: 68px;
+        --text-h2-small: 30px;
+        --text-h3: 21px;
+        --text-h4: 17px;
+        --text-lead: 16px;
+        --text-body: 15px;
+        --text-small: 13.5px;
+
+        --space-xs: 6px;
+        --space-sm: 10px;
+        --space-md: 16px;
+        --space-lg: 22px;
+        --space-xl: 30px;
+        --space-2xl: 40px;
+        --space-3xl: 60px;
         --header-h: 62px;
         --gutter: 20px;
+    }
+}
+
+@media (max-width: 425px) {
+    :root {
+        --text-hero: 56px;
+        --text-title: 44px;
+        --text-h2: 30px;
+        --text-h2-small: 24px;
+        --text-h3: 19px;
+        --text-h4: 16px;
+        --text-lead: 14px;
+        --text-body: 14px;
+        --text-small: 13px;
+
+        --space-xs: 4px;
+        --space-sm: 7px;
+        --space-md: 12px;
+        --space-lg: 16px;
+        --space-xl: 20px;
+        --space-2xl: 28px;
+        --space-3xl: 44px;
+        --header-h: 56px;
+        --gutter: 16px;
     }
 }
 
@@ -82,7 +143,7 @@ body {
     background: var(--paper);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 16px;
+    font-size: var(--text-body);
     line-height: 1.7;
     word-break: keep-all;
     overflow-wrap: anywhere;
@@ -98,8 +159,8 @@ h3 {
 }
 
 h2 {
-    margin-top: 12px;
-    font-size: clamp(36px, 4.6vw, 56px);
+    margin-top: var(--space-sm);
+    font-size: var(--text-h2);
     font-weight: 780;
     letter-spacing: -0.04em;
     line-height: 1.15;
@@ -140,10 +201,15 @@ canvas {
     padding-inline: var(--gutter);
 }
 
+/* 헤더 메뉴로 찾아온 위치가 헤더에 가려지지 않게 합니다. 구간(band)은 위 여백이 있어 뺍니다 */
+[id]:not([data-band]) {
+    scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
 /* ---------- 구간(band): 전체 폭 섹션 ---------- */
 .band {
     position: relative;
-    padding: calc(var(--header-h) + 44px) 0 72px;
+    padding: calc(var(--header-h) + var(--space-xl)) 0 var(--space-3xl);
 }
 
 /* 화면 한 장을 채우는 구간. 내용이 길면 그만큼 늘어납니다. */
@@ -187,7 +253,7 @@ canvas {
 }
 
 .band-head {
-    margin-bottom: 48px;
+    margin-bottom: var(--space-xl);
 }
 
 /* ---------- 섹션 라벨: 나비 + 번호 + 영문 ---------- */
@@ -301,20 +367,17 @@ canvas {
     }
 }
 
-@media (max-width: 960px) {
-    .band {
-        padding: calc(var(--header-h) + 32px) 0 56px;
-    }
-
-    .band-head {
-        margin-bottom: 32px;
-    }
-}
-
 /* 스크립트가 꺼져 있어도 내용은 보이게 합니다 */
 @media (scripting: none) {
     .reveal {
         opacity: 1;
         transform: none;
+    }
+}
+
+/* 좁은 화면에서는 구간을 화면 높이에 맞춰 늘리지 않아 빈 자리가 생기지 않게 합니다(홈 첫 화면은 예외) */
+@media (max-width: 768px) {
+    .band-full {
+        min-height: 0;
     }
 }

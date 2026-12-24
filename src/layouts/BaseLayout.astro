@@ -3,18 +3,31 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Horizon from "../components/Horizon.astro";
 import ScrollTop from "../components/ScrollTop.astro";
+import type { NavItem } from "../data/navigation";
 import { site } from "../data/site";
 
 interface Props {
+    /** 헤더 메뉴. #위치는 이 페이지의 구간이고, 스크롤에 따라 강조됩니다. */
+    /** 헤더 메뉴. 없으면 로고만 보입니다 */
+    nav?: NavItem[];
     title?: string;
     description?: string;
     /** 마지막 구간(버그 제보)이 화면 한 장을 채웁니다. 구간이 화면 한 장인 페이지(홈)에서 씁니다. */
     fullClosing?: boolean;
     /** 마지막 구간(버그 제보)의 라벨 번호 */
     closingNumber?: string;
+    /** false면 마지막 구간에 내용 없이 밤바다 풍경만 둡니다(공유 게시판). */
+    closing?: boolean;
 }
 
-const { title, description = "행복한 꿈을 만들어가는, Sonofe", fullClosing = false, closingNumber } = Astro.props;
+const {
+    nav,
+    title,
+    description = "행복한 꿈을 만들어가는, Sonofe",
+    fullClosing = false,
+    closingNumber,
+    closing = true,
+} = Astro.props;
 const pageTitle = title ? `${title} · Sonofe` : "Sonofe";
 ---
 
@@ -40,12 +53,12 @@ const pageTitle = title ? `${title} · Sonofe` : "Sonofe";
         <title>{pageTitle}</title>
     </head>
     <body>
-        <Header />
+        <Header nav={nav} />
         <main>
             <slot />
         </main>
         <!-- 모든 페이지의 맨 아래 구간. 기본은 버그 제보이고, 페이지가 closing 슬롯을 주면 그 내용으로 바꿉니다(홈은 GitHub). -->
-        <Horizon full={fullClosing}>
+        <Horizon full={fullClosing} sceneOnly={!closing}>
             {Astro.slots.has("closing") ? (
                 <slot name="closing" />
             ) : (
