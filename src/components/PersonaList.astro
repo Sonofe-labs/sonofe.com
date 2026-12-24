@@ -1,0 +1,43 @@
+---
+// 페르소나 글 목록. 세부 페이지(밤 배경)와 전체 목록(흰 카드)에서 같이 씁니다.
+import type { PersonaPost } from "../lib/personas";
+import { personaPostPath } from "../lib/personas";
+import styles from "./PersonaList.module.css";
+
+interface Props {
+    posts: PersonaPost[];
+    /** 어두운 배경 위에 놓을 때 */
+    dark?: boolean;
+}
+
+const { posts, dark = false } = Astro.props;
+---
+
+<ul class:list={[styles.list, dark && styles.dark]}>
+    {posts.map((post) => (
+        <li
+            data-post
+            data-search={[post.title, post.source, post.summary, ...post.tags].join(" ").toLowerCase()}
+            data-tags={post.tags.join(",")}
+        >
+            <a class={styles.row} href={personaPostPath(post)}>
+                <span class={styles.main}>
+                    <span class={styles.head}>
+                        <strong>{post.title}</strong>
+                        <span class={styles.source}>{post.source}</span>
+                    </span>
+                    <span class={styles.summary}>{post.summary}</span>
+                </span>
+                <span class={styles.tags}>
+                    {post.tags.map((tag) => (
+                        <span>{tag}</span>
+                    ))}
+                </span>
+                <span class={styles.meta}>
+                    <span>{post.author}</span>
+                    <time datetime={post.date}>{post.date.replaceAll("-", ".")}</time>
+                </span>
+            </a>
+        </li>
+    ))}
+</ul>

@@ -1,0 +1,103 @@
+---
+import Stars from "../../../components/Stars.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import type { PersonaPost } from "../../../lib/personas";
+import { getPersonaPosts, PERSONA_BOARD_PATH, toVoiceExamples } from "../../../lib/personas";
+import styles from "../../../styles/SharePage.module.css";
+
+export function getStaticPaths() {
+    return getPersonaPosts().map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props {
+    post: PersonaPost;
+}
+
+const { post } = Astro.props;
+// secretary.ai가 읽는 파일 이름 그대로 받게 합니다
+const files = [
+    { name: "persona.md", title: "페르소나", text: post.persona },
+    { name: "voice_examples.md", title: "대사 예시", text: toVoiceExamples(post) },
+];
+---
+
+<BaseLayout title={`${post.title} · 공유 게시판`} description={post.summary}>
+    <section class={`band band-sunset ${styles.intro}`} data-band>
+        <div class="container">
+            <a class={styles.back} href={PERSONA_BOARD_PATH}>
+                ← 공유 게시판
+            </a>
+            <h1 class={styles.title}>{post.title}</h1>
+            <p class={styles.lead}>{post.summary}</p>
+            <p class={styles.meta}>
+                <span>{post.source}</span>
+                <span>{post.author}</span>
+                <time datetime={post.date}>{post.date.replaceAll("-", ".")}</time>
+                {post.tags.map((tag) => (
+                    <span>#{tag}</span>
+                ))}
+            </p>
+        </div>
+    </section>
+
+    <section class={`band band-nightfall ${styles.body}`} data-band>
+        <Stars class={styles.stars} count={26} />
+        <div class="container">
+            <article class={styles.card}>
+                <p class={styles.notice}>화면을 보여 드리기 위한 예시 글이에요.</p>
+                {files.map((file) => (
+                    <section class={styles.file} data-file={file.name}>
+                        <div class={styles.fileHead}>
+                            <h2>{file.title}</h2>
+                            <div class={styles.actions}>
+                                <button
+                                    class="pill pill-line"
+                                    type="button"
+                                    aria-label={`${file.title} 복사`}
+                                    data-copy
+                                >
+                                    복사
+                                </button>
+                                <button
+                                    class="pill"
+                                    type="button"
+                                    aria-label={`${file.title} 파일로 받기`}
+                                    data-download
+                                >
+                                    파일로 받기
+                                </button>
+                            </div>
+                        </div>
+                        <pre class={styles.text} data-text set:text={file.text} />
+                    </section>
+                ))}
+            </article>
+        </div>
+    </section>
+</BaseLayout>
+
+<script>
+    for (const root of document.querySelectorAll<HTMLElement>("[data-file]")) {
+        const text = root.querySelector("[data-text]")!.textContent!;
+        const copy = root.querySelector<HTMLButtonElement>("[data-copy]")!;
+
+        copy.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(text);
+                copy.textContent = "복사했어요";
+            } catch {
+                copy.textContent = "복사하지 못했어요";
+            }
+            setTimeout(() => (copy.textContent = "복사"), 1600);
+        });
+
+        root.querySelector("[data-download]")!.addEventListener("click", () => {
+            const url = URL.createObjectURL(new Blob([`${text}\n`], { type: "text/markdown" }));
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = root.dataset.file!;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+    }
+</script>

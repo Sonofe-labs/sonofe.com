@@ -1,0 +1,195 @@
+/* 페르소나 공유 게시판의 전체 목록과 글 페이지 */
+.intro:global(.band) {
+    padding-top: calc(var(--header-h) + 48px);
+    padding-bottom: 48px;
+}
+
+.back {
+    color: var(--coral);
+    font-size: 14.5px;
+    font-weight: 650;
+}
+
+.back:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.title {
+    margin-top: 14px;
+    font-size: clamp(36px, 4.6vw, 56px);
+    font-weight: 780;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+}
+
+.lead {
+    margin-top: 12px;
+    font-size: 17px;
+    font-weight: 550;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14.5px;
+}
+
+.body:global(.band) {
+    padding-top: 24px;
+    padding-bottom: 96px;
+}
+
+.stars {
+    inset: auto 0 0;
+    height: 320px;
+}
+
+.card {
+    padding: 32px;
+    border-radius: 24px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.notice {
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 14.5px;
+}
+
+/* ---------- 찾기와 태그 ---------- */
+.tools {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.tools[hidden],
+.pages[hidden] {
+    display: none;
+}
+
+.search {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: inset 0 0 0 1.5px var(--line);
+    color: var(--ink);
+    font: inherit;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.filters button,
+.pages button {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.filters button {
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.filters button:hover,
+.pages button:hover {
+    background: rgba(37, 31, 66, 0.07);
+}
+
+.filters button[aria-pressed="true"],
+.pages button[aria-current] {
+    background: var(--ink);
+    color: #fff;
+}
+
+.pages {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.empty {
+    padding: 48px 0;
+    color: var(--muted);
+    text-align: center;
+}
+
+.empty[hidden] {
+    display: none;
+}
+
+/* ---------- 글: 파일별 본문 ---------- */
+.file + .file {
+    margin-top: 40px;
+}
+
+.fileHead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.fileHead h2 {
+    margin: 0;
+    font-size: 23px;
+    letter-spacing: -0.02em;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* 사용자가 쓴 글이 들어올 자리라 HTML로 바꾸지 않고 글자 그대로 보입니다 */
+.text {
+    margin: 0;
+    padding: 22px 24px;
+    border-radius: 16px;
+    background: var(--paper);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 960px) {
+    .intro:global(.band) {
+        padding-top: calc(var(--header-h) + 32px);
+        padding-bottom: 32px;
+    }
+
+    .body:global(.band) {
+        padding-bottom: 70px;
+    }
+
+    .card {
+        padding: 22px 18px;
+    }
+}

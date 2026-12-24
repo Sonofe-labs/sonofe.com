@@ -1,0 +1,27 @@
+---
+// secretary.ai 세부 페이지의 공유 게시판 칸: 최근 글 몇 개와 전체 목록으로 가는 버튼.
+import { boards } from "../data/boards";
+import { getPersonaPosts, PERSONA_BOARD_PATH } from "../lib/personas";
+import PersonaList from "./PersonaList.astro";
+import styles from "./PersonaBoard.module.css";
+
+const RECENT_COUNT = 5;
+
+const posts = getPersonaPosts();
+---
+
+{posts.length > 0 ? (
+    <div class={styles.board}>
+        <div class={styles.head}>
+            <h3>
+                최근 페르소나 <span class={styles.sample}>예시</span>
+            </h3>
+            <a class="pill pill-line" href={PERSONA_BOARD_PATH}>
+                전체 {posts.length}개 보기
+            </a>
+        </div>
+        <PersonaList posts={posts.slice(0, RECENT_COUNT)} dark />
+    </div>
+) : (
+    <p>{boards.persona.emptyText}</p>
+)}

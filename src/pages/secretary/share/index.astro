@@ -1,0 +1,126 @@
+---
+import PersonaList from "../../../components/PersonaList.astro";
+import Stars from "../../../components/Stars.astro";
+import { boards } from "../../../data/boards";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getPersonaPosts } from "../../../lib/personas";
+import styles from "../../../styles/SharePage.module.css";
+
+const board = boards.persona;
+const posts = getPersonaPosts();
+const tags = [...new Set(posts.flatMap((post) => post.tags))];
+---
+
+<BaseLayout title={`${board.title} · secretary.ai`} description={board.lead}>
+    <section class={`band band-sunset ${styles.intro}`} data-band>
+        <div class="container">
+            <a class={styles.back} href={`/secretary#${board.id}`}>
+                ← secretary.ai
+            </a>
+            <h1 class={styles.title}>{board.title}</h1>
+            <p class={styles.lead}>{board.lead}</p>
+        </div>
+    </section>
+
+    <section class={`band band-nightfall ${styles.body}`} data-band>
+        <Stars class={styles.stars} count={26} />
+        <div class="container">
+            <div class={styles.card} data-persona-board>
+                <p class={styles.notice}>지금 보이는 글은 화면을 보여 드리기 위한 예시예요. 글쓰기는 준비 중이에요.</p>
+                <div class={styles.tools} data-tools hidden>
+                    <input
+                        class={styles.search}
+                        type="search"
+                        placeholder="이름, 작품으로 찾기"
+                        aria-label="페르소나 찾기"
+                        data-query
+                    />
+                    <div class={styles.filters} role="group" aria-label="태그로 거르기">
+                        <button type="button" data-tag="" aria-pressed="true">
+                            전체
+                        </button>
+                        {tags.map((tag) => (
+                            <button type="button" data-tag={tag} aria-pressed="false">
+                                {tag}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+                <PersonaList posts={posts} />
+                <p class={styles.empty} role="status" data-empty hidden={posts.length > 0}>
+                    {board.emptyText}
+                </p>
+                <nav class={styles.pages} aria-label="페르소나 목록 쪽 이동" data-pages hidden></nav>
+            </div>
+        </div>
+    </section>
+</BaseLayout>
+
+<script>
+    // 찾기, 태그, 쪽 이동. 스크립트가 꺼져 있으면 글이 전부 보입니다.
+    const PAGE_SIZE = 10;
+    const NO_MATCH_TEXT = "찾는 페르소나가 없어요.";
+
+    const root = document.querySelector<HTMLElement>("[data-persona-board]")!;
+    const items = [...root.querySelectorAll<HTMLElement>("[data-post]")];
+    const query = root.querySelector<HTMLInputElement>("[data-query]")!;
+    const tagButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-tag]")];
+    const empty = root.querySelector<HTMLElement>("[data-empty]")!;
+    const pages = root.querySelector<HTMLElement>("[data-pages]")!;
+    let tag = "";
+    let page = 0;
+
+    function render() {
+        const words = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const matched = items.filter(
+            (item) =>
+                (!tag || item.dataset.tags!.split(",").includes(tag)) &&
+                words.every((word) => item.dataset.search!.includes(word)),
+        );
+        const shown = new Set(matched.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE));
+        for (const item of items) {
+            item.hidden = !shown.has(item);
+        }
+        empty.hidden = matched.length > 0;
+        empty.textContent = matched.length > 0 ? "" : NO_MATCH_TEXT;
+
+        const pageCount = Math.ceil(matched.length / PAGE_SIZE);
+        pages.hidden = pageCount < 2;
+        pages.replaceChildren(
+            ...Array.from({ length: pageCount }, (_, index) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = String(index + 1);
+                if (index === page) {
+                    button.setAttribute("aria-current", "page");
+                }
+                button.addEventListener("click", () => {
+                    page = index;
+                    render();
+                    pages.querySelector<HTMLElement>("[aria-current]")?.focus({ preventScroll: true });
+                    root.scrollIntoView();
+                });
+                return button;
+            }),
+        );
+    }
+
+    if (items.length > 0) {
+        root.querySelector<HTMLElement>("[data-tools]")!.hidden = false;
+        query.addEventListener("input", () => {
+            page = 0;
+            render();
+        });
+        for (const button of tagButtons) {
+            button.addEventListener("click", () => {
+                tag = button.dataset.tag!;
+                page = 0;
+                for (const other of tagButtons) {
+                    other.setAttribute("aria-pressed", String(other === button));
+                }
+                render();
+            });
+        }
+        render();
+    }
+</script>

@@ -5,23 +5,25 @@ import ScreenshotSlider from "./ScreenshotSlider.astro";
 import Stars from "./Stars.astro";
 import SupportBoard from "./SupportBoard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import type { Board } from "../data/boards";
 import type { ProjectDetail } from "../data/site";
-import { site } from "../data/site";
 import type { ProjectImage } from "../lib/projectImages";
 import type { Release } from "../lib/releases";
 import styles from "../styles/SecretaryPage.module.css";
 
 // 프로젝트 세부 페이지의 공통 틀: 소개, 앱 화면, 업데이트, 공유 게시판, 버그 제보.
 // 프로젝트마다 이 틀에 이름과 내용만 넘깁니다(pages/secretary.astro, pages/none.astro).
+// 게시판 내용은 board 슬롯으로 넣고, 비워 두면 게시판의 안내 문구가 보입니다.
 interface Props {
     name: string;
     summary: string;
     detail: ProjectDetail;
     images: ProjectImage[];
     releases: Release[];
+    board: Board;
 }
 
-const { name, summary, detail, images, releases } = Astro.props;
+const { name, summary, detail, images, releases, board } = Astro.props;
 
 // 구간 번호는 위에서부터 차례로 붙입니다(앱 화면이 없으면 그 구간은 건너뜁니다)
 let order = 0;
@@ -101,19 +103,22 @@ const supportNumber = nextNumber();
     </section>
 
     <!-- 밤: 공유 게시판. 게시판이 들어올 자리(panel)를 미리 잡아 둡니다. -->
-    <section class={`band band-full band-night ${styles.board}`} id="share" data-band>
+    <section class={`band band-full band-night ${styles.board}`} id={board.id} data-band>
         <Stars class={styles.boardStars} count={40} />
         <div class={`container ${styles.boardBody}`}>
             <div class="band-head reveal">
                 <span class="label">
                     <span>
-                        <b>{shareNumber}</b> Share
+                        <b>{shareNumber}</b> {board.label}
                     </span>
                 </span>
-                <h2>{site.shareBoard.title}</h2>
+                <h2>{board.title}</h2>
+                {board.lead && <p class={styles.boardLead}>{board.lead}</p>}
             </div>
             <div class={`${styles.boardPanel} reveal`}>
-                <p>{site.shareBoard.text}</p>
+                <slot name="board">
+                    <p>{board.emptyText}</p>
+                </slot>
             </div>
         </div>
     </section>
