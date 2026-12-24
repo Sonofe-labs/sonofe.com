@@ -2,13 +2,12 @@
 
 Sonofe의 프로젝트를 소개하고 내려받을 수 있는 사이트입니다. [Astro](https://astro.build)로 만든 정적 사이트입니다.
 
-| 주소               | 내용                                                |
-| ------------------ | --------------------------------------------------- |
-| `/`                | 프로젝트 목록                                       |
-| `/secretary`       | secretary.ai 소개, 다운로드, 앱 화면, 업데이트 목록 |
-| `/secretary/share` | 페르소나 공유 게시판 (예시 글)                      |
-| `/privacy`         | 개인정보처리방침 (준비 중)                          |
-| `/terms`           | 이용약관 (준비 중)                                  |
+| 주소         | 내용                                                |
+| ------------ | --------------------------------------------------- |
+| `/`          | 프로젝트 목록                                       |
+| `/secretary` | secretary.ai 소개, 다운로드, 앱 화면, 업데이트 목록 |
+| `/privacy`   | 개인정보처리방침 (준비 중)                          |
+| `/terms`     | 이용약관 (준비 중)                                  |
 
 ## 실행
 
@@ -62,6 +61,8 @@ src/assets/projects/secretary/
 프로젝트마다 별도의 게시판을 둡니다. 게시판의 id와 문구는 `src/data/boards.ts`에 있습니다.
 
 - `persona-board`: secretary.ai의 페르소나 공유 게시판. 지금 글은 `src/data/personaPosts.ts`의 예시이고, 화면은 `src/lib/personas.ts`를 거쳐 읽습니다.
+- 전체 목록과 글 페이지(`/secretary/share`)는 지금 닫혀 있습니다. 다시 열려면 `src/pages/secretary/_share`를 `share`로 바꾸고(밑줄로 시작하는 폴더는 빌드에서 빠집니다) `PersonaBoard.astro`에 링크를 답니다.
+- 공개되는 사이트이므로 예시 글에 기존 작품의 캐릭터를 쓰지 않습니다.
 - `none-board`: 아직 비어 있습니다.
 
 ## 디자인

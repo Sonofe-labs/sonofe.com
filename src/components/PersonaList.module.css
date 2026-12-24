@@ -33,11 +33,11 @@
     transition: background 0.2s;
 }
 
-.row:hover {
+a.row:hover {
     background: var(--row-hover);
 }
 
-.row:hover strong {
+a.row:hover strong {
     color: var(--row-accent);
 }
 

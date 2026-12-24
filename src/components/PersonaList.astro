@@ -8,9 +8,12 @@ interface Props {
     posts: PersonaPost[];
     /** 어두운 배경 위에 놓을 때 */
     dark?: boolean;
+    /** 글 페이지로 가는 링크를 걸지 */
+    linked?: boolean;
 }
 
-const { posts, dark = false } = Astro.props;
+const { posts, dark = false, linked = true } = Astro.props;
+const Row = linked ? "a" : "div";
 ---
 
 <ul class:list={[styles.list, dark && styles.dark]}>
@@ -24,7 +27,7 @@ const { posts, dark = false } = Astro.props;
                 .join(" ")
                 .toLowerCase()}
         >
-            <a class={styles.row} href={personaPostPath(post)}>
+            <Row class={styles.row} href={linked ? personaPostPath(post) : undefined}>
                 <span class={styles.main}>
                     <span class={styles.head}>
                         <strong>{post.title}</strong>
@@ -41,7 +44,7 @@ const { posts, dark = false } = Astro.props;
                     <span>{post.author}</span>
                     <time datetime={post.date}>{post.date.replaceAll("-", ".")}</time>
                 </span>
-            </a>
+            </Row>
         </li>
     ))}
 </ul>
