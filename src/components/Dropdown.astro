@@ -1,0 +1,91 @@
+---
+// 직접 만든 드롭다운. 고른 값은 안쪽 hidden input에 담기고, 바뀌면 그 input에서 input 이벤트가 납니다.
+import styles from "./Dropdown.module.css";
+
+interface Props {
+    name: string;
+    /** 화면 낭독기가 읽는 이름 */
+    label: string;
+    /** 첫 항목이 기본값입니다 */
+    options: { value: string; label: string }[];
+}
+
+const { name, label, options } = Astro.props;
+---
+
+<div class={styles.dropdown} data-dropdown>
+    <input type="hidden" name={name} value={options[0].value} />
+    <button class={styles.toggle} type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span class={styles.hidden}>{label}</span>
+        <span data-current>{options[0].label}</span>
+        <svg viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M2.5 5 7 9.5 11.5 5"></path>
+        </svg>
+    </button>
+    <ul class={styles.list} role="listbox" aria-label={label} hidden>
+        {options.map((option, index) => (
+            <li role="option" tabindex="-1" data-value={option.value} aria-selected={index === 0 ? "true" : "false"}>
+                {option.label}
+            </li>
+        ))}
+    </ul>
+</div>
+
+<script>
+    for (const root of document.querySelectorAll<HTMLElement>("[data-dropdown]")) {
+        const input = root.querySelector("input")!;
+        const toggle = root.querySelector("button")!;
+        const current = root.querySelector<HTMLElement>("[data-current]")!;
+        const list = root.querySelector<HTMLElement>("[role=listbox]")!;
+        const options = [...list.querySelectorAll<HTMLElement>("[role=option]")];
+
+        const setOpen = (open: boolean) => {
+            list.hidden = !open;
+            toggle.setAttribute("aria-expanded", String(open));
+            (open ? options.find((option) => option.dataset.value === input.value) : toggle)?.focus();
+        };
+
+        const select = (option: HTMLElement) => {
+            for (const other of options) {
+                other.setAttribute("aria-selected", String(other === option));
+            }
+            current.textContent = option.textContent!.trim();
+            input.value = option.dataset.value!;
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            setOpen(false);
+        };
+
+        toggle.addEventListener("click", () => setOpen(list.hidden));
+        toggle.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                setOpen(true);
+            }
+        });
+        for (const [index, option] of options.entries()) {
+            option.addEventListener("click", () => select(option));
+            option.addEventListener("keydown", (event) => {
+                const actions: Record<string, () => void> = {
+                    ArrowDown: () => options[Math.min(index + 1, options.length - 1)].focus(),
+                    ArrowUp: () => options[Math.max(index - 1, 0)].focus(),
+                    Home: () => options[0].focus(),
+                    End: () => options[options.length - 1].focus(),
+                    Enter: () => select(option),
+                    " ": () => select(option),
+                    Escape: () => setOpen(false),
+                };
+                if (actions[event.key]) {
+                    event.preventDefault();
+                    actions[event.key]();
+                }
+            });
+        }
+        // 바깥을 누르거나 Tab으로 벗어나면 닫습니다
+        root.addEventListener("focusout", (event) => {
+            if (!root.contains(event.relatedTarget as Node | null)) {
+                list.hidden = true;
+                toggle.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+</script>

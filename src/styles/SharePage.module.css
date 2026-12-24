@@ -68,7 +68,8 @@
 /* ---------- 찾기와 쪽 이동 ---------- */
 .tools {
     display: grid;
-    gap: 14px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
     margin-bottom: 18px;
 }
 

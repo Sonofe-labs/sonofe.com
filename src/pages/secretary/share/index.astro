@@ -1,4 +1,5 @@
 ---
+import Dropdown from "../../../components/Dropdown.astro";
 import PersonaList from "../../../components/PersonaList.astro";
 import Stars from "../../../components/Stars.astro";
 import { boards } from "../../../data/boards";
@@ -8,6 +9,13 @@ import styles from "../../../styles/SharePage.module.css";
 
 const board = boards.persona;
 const posts = getPersonaPosts();
+// value는 목록 항목의 data-* 이름과 같습니다("all"은 전부)
+const searchFields = [
+    { value: "all", label: "전체" },
+    { value: "title", label: "이름" },
+    { value: "source", label: "작품" },
+    { value: "tags", label: "태그" },
+];
 ---
 
 <BaseLayout title={`${board.title} · secretary.ai`} description={board.lead}>
@@ -27,10 +35,11 @@ const posts = getPersonaPosts();
             <div class={styles.card} data-persona-board>
                 <p class={styles.notice}>지금 보이는 글은 화면을 보여 드리기 위한 예시예요. 글쓰기는 준비 중이에요.</p>
                 <div class={styles.tools} data-tools hidden>
+                    <Dropdown name="field" label="검색 조건" options={searchFields} />
                     <input
                         class={styles.search}
                         type="search"
-                        placeholder="이름, 작품으로 찾기 (태그는 #위로)"
+                        placeholder="검색어를 입력하세요"
                         aria-label="페르소나 찾기"
                         data-query
                     />
@@ -46,30 +55,25 @@ const posts = getPersonaPosts();
 </BaseLayout>
 
 <script>
-    // 찾기와 쪽 이동. #을 붙인 낱말은 태그에서, 그냥 쓴 낱말은 이름과 작품에서 찾습니다.
+    // 찾기와 쪽 이동. 고른 조건(이름, 작품, 태그)에 검색어가 들어 있는 글만 보입니다.
     // 스크립트가 꺼져 있으면 글이 전부 보입니다.
     const PAGE_SIZE = 10;
     const NO_MATCH_TEXT = "찾는 페르소나가 없어요.";
 
     const root = document.querySelector<HTMLElement>("[data-persona-board]")!;
     const items = [...root.querySelectorAll<HTMLElement>("[data-post]")];
+    const field = root.querySelector<HTMLInputElement>("[name=field]")!;
     const query = root.querySelector<HTMLInputElement>("[data-query]")!;
     const empty = root.querySelector<HTMLElement>("[data-empty]")!;
     const pages = root.querySelector<HTMLElement>("[data-pages]")!;
     let page = 0;
 
     function render() {
-        // NFKC: 전각 ＃도 #으로 봅니다
-        const words = query.value.normalize("NFKC").toLowerCase().split(/\s+/).filter(Boolean);
-        const tagWords = words.filter((word) => word.startsWith("#")).map((word) => word.slice(1));
-        const textWords = words.filter((word) => !word.startsWith("#"));
+        const word = query.value.trim().toLowerCase();
         const matched = items.filter((item) => {
-            const tags = item.dataset.tags!.toLowerCase().split(",");
-            return (
-                // 입력하는 도중에도 결과가 보이도록 태그는 앞부분만 맞아도 찾습니다
-                tagWords.every((word) => tags.some((tag) => tag.startsWith(word))) &&
-                textWords.every((word) => item.dataset.search!.includes(word))
-            );
+            const { title, source, tags } = item.dataset;
+            const text = field.value === "all" ? `${title} ${source} ${tags}` : item.dataset[field.value]!;
+            return text.includes(word);
         });
         const shown = new Set(matched.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE));
         for (const item of items) {
@@ -101,10 +105,12 @@ const posts = getPersonaPosts();
 
     if (items.length > 0) {
         root.querySelector<HTMLElement>("[data-tools]")!.hidden = false;
-        query.addEventListener("input", () => {
-            page = 0;
-            render();
-        });
+        for (const control of [field, query]) {
+            control.addEventListener("input", () => {
+                page = 0;
+                render();
+            });
+        }
         render();
     }
 </script>
