@@ -9,7 +9,7 @@
     gap: 12px;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: var(--space-sm);
     padding-inline: 12px;
     color: var(--on-dark);
 }
@@ -38,15 +38,30 @@
     line-height: 1;
 }
 
-/* 넓은 화면은 글자만, 휴대폰은 화살표만 보입니다 */
+/* 더보기 버튼: 높이는 옆 제목 글자의 1.5배. 넓은 화면은 글자만, 휴대폰은 화살표만 보입니다 */
+.head .more {
+    --size: calc(var(--text-h3) * 1.5);
+
+    position: relative;
+    height: var(--size);
+    padding: 0 14px;
+    font-size: 13px;
+}
+
+/* 버튼이 작아도 누르기 쉽게 누르는 영역만 넓힙니다 */
+.more::after {
+    position: absolute;
+    inset: -8px;
+    content: "";
+}
+
 .more svg {
     display: none;
 }
 
 @media (max-width: 425px) {
     .head .more {
-        position: relative;
-        width: 42px;
+        width: var(--size);
         padding: 0;
     }
 

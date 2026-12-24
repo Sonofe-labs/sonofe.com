@@ -27,15 +27,19 @@ const files = [
             <a class={styles.back} href={PERSONA_BOARD_PATH}>
                 ← 공유 게시판
             </a>
-            <h1 class={styles.title}>{post.title}</h1>
+            <div class={styles.titleRow}>
+                <h1 class={styles.title}>{post.title}</h1>
+                <span class={styles.source}>{post.source}</span>
+            </div>
             <p class={styles.lead}>{post.summary}</p>
+            <ul class={styles.badges} aria-label="태그">
+                {post.tags.map((tag) => (
+                    <li>{tag}</li>
+                ))}
+            </ul>
             <p class={styles.meta}>
-                <span>{post.source}</span>
                 <span>{post.author}</span>
                 <time datetime={post.date}>{post.date.replaceAll("-", ".")}</time>
-                {post.tags.map((tag) => (
-                    <span>#{tag}</span>
-                ))}
             </p>
         </div>
     </section>
