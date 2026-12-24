@@ -2,10 +2,10 @@
 import { personaPosts } from "../data/personaPosts";
 
 export type PersonaPost = {
-    /** 주소에 쓰는 이름: /secretary/share/<id> */
+    /** 주소에 쓰는 이름: /secretary/share/<id> (페이지는 지금 닫혀 있음) */
     id: string;
     title: string;
-    /** 캐릭터가 나온 작품 */
+    /** 캐릭터의 출처나 역할. 제목 옆에 작게 보입니다 */
     source: string;
     summary: string;
     author: string;
