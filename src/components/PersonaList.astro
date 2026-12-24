@@ -15,11 +15,7 @@ const { posts, dark = false } = Astro.props;
 
 <ul class:list={[styles.list, dark && styles.dark]}>
     {posts.map((post) => (
-        <li
-            data-post
-            data-search={[post.title, post.source, post.summary, ...post.tags].join(" ").toLowerCase()}
-            data-tags={post.tags.join(",")}
-        >
+        <li data-post data-search={[post.title, post.source].join(" ").toLowerCase()} data-tags={post.tags.join(",")}>
             <a class={styles.row} href={personaPostPath(post)}>
                 <span class={styles.main}>
                     <span class={styles.head}>
