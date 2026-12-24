@@ -17,6 +17,12 @@
     min-height: 100svh;
 }
 
+/* 내용이 없을 때: 달과 가로등이 보일 만큼만 남깁니다 */
+.horizon.sceneOnly {
+    justify-content: flex-end;
+    min-height: 420px;
+}
+
 /* 별은 수평선 위의 밤하늘 전체에 뜹니다 */
 .stars {
     inset: 0 0 26%;
@@ -286,6 +292,13 @@
     .horizon,
     .full {
         min-height: 540px;
+    }
+
+    /* 풍경을 위로 당겨 앞 구간의 카드 아래에 겹칩니다. 카드 끝이 달 바로 위에 옵니다.
+       위쪽은 투명하게 시작하고, 겹친 160px(38%)이 끝나기 전에 불투명해져 경계가 보이지 않습니다 */
+    .horizon.sceneOnly {
+        margin-top: -160px;
+        background: linear-gradient(180deg, rgba(44, 38, 96, 0) 0%, #2a2762 36%, #2b3476 60%, #3a4894 100%);
     }
 
     .body {

@@ -86,6 +86,9 @@
 }
 
 .card {
+    /* 휴대폰에서 위로 당겨진 밤바다 풍경보다 앞에 놓습니다 */
+    position: relative;
+    z-index: 1;
     padding: var(--space-lg);
     border-radius: 24px;
     background: var(--card);

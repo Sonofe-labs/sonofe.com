@@ -12,9 +12,17 @@ interface Props {
     fullClosing?: boolean;
     /** 마지막 구간(버그 제보)의 라벨 번호 */
     closingNumber?: string;
+    /** false면 마지막 구간에 내용 없이 밤바다 풍경만 둡니다(공유 게시판). */
+    closing?: boolean;
 }
 
-const { title, description = "행복한 꿈을 만들어가는, Sonofe", fullClosing = false, closingNumber } = Astro.props;
+const {
+    title,
+    description = "행복한 꿈을 만들어가는, Sonofe",
+    fullClosing = false,
+    closingNumber,
+    closing = true,
+} = Astro.props;
 const pageTitle = title ? `${title} · Sonofe` : "Sonofe";
 ---
 
@@ -45,7 +53,7 @@ const pageTitle = title ? `${title} · Sonofe` : "Sonofe";
             <slot />
         </main>
         <!-- 모든 페이지의 맨 아래 구간. 기본은 버그 제보이고, 페이지가 closing 슬롯을 주면 그 내용으로 바꿉니다(홈은 GitHub). -->
-        <Horizon full={fullClosing}>
+        <Horizon full={fullClosing} sceneOnly={!closing}>
             {Astro.slots.has("closing") ? (
                 <slot name="closing" />
             ) : (
