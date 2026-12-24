@@ -8,14 +8,14 @@
     position: relative;
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: var(--space-md);
     align-items: flex-end;
     justify-content: space-between;
-    margin-bottom: 32px;
+    margin-bottom: var(--space-lg);
 }
 
 .url {
-    margin-top: 12px;
+    margin-top: var(--space-sm);
     color: var(--muted-d);
     font-family: var(--mono);
     font-size: var(--text-body);
@@ -28,7 +28,7 @@
 
 .card {
     position: relative;
-    padding: 36px 40px 28px;
+    padding: var(--space-lg);
     border-radius: 24px;
     background: rgba(28, 22, 66, 0.34);
     box-shadow: inset 0 0 0 1px var(--line-d);
@@ -40,7 +40,7 @@
     gap: 12px 32px;
     align-items: baseline;
     justify-content: space-between;
-    margin-bottom: 28px;
+    margin-bottom: var(--space-lg);
 }
 
 .total {
@@ -141,7 +141,7 @@
     gap: 12px 24px;
     align-items: center;
     justify-content: space-between;
-    margin-top: 22px;
+    margin-top: var(--space-md);
     color: var(--muted-d);
     font-size: var(--text-small);
 }
@@ -161,29 +161,9 @@
     color: var(--muted-d);
 }
 
-@media (max-width: 768px) {
-    .head {
-        margin-bottom: 28px;
-    }
-
-    .card {
-        padding: 24px 20px 20px;
-    }
-}
-
 @media (max-width: 425px) {
-    .head {
-        gap: 18px;
-        margin-bottom: 22px;
-    }
-
     .card {
-        padding: 20px 16px 16px;
         border-radius: 18px;
-    }
-
-    .summary {
-        margin-bottom: 20px;
     }
 
     .stats {

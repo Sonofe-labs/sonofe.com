@@ -131,8 +131,8 @@
 /* 휴대폰: 배치는 그대로 두고 간격만 줄입니다 */
 @media (max-width: 425px) {
     .row {
-        gap: 10px 20px;
-        padding: 14px 4px;
+        gap: 7px 20px;
+        padding: 12px 4px;
     }
 
     .tags {
