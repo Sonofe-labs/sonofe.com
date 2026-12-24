@@ -1,6 +1,15 @@
 ---
+import type { NavItem } from "../data/navigation";
 import { site } from "../data/site";
 import styles from "./Header.module.css";
+
+interface Props {
+    nav?: NavItem[];
+}
+
+const { nav } = Astro.props;
+/** 좁은 화면의 메뉴 버튼에서, 아직 어느 구간에도 닿지 않았을 때 보이는 글자 */
+const MENU_LABEL = "Menu";
 ---
 
 <header class={styles.header} data-header>
@@ -12,9 +21,32 @@ import styles from "./Header.module.css";
             </svg>
             <span>{site.name}</span>
         </a>
-        <nav class={styles.nav} aria-label="주요 메뉴">
-            <a href="/#projects">Projects</a>
-        </nav>
+        <!-- 넓은 화면은 가로 메뉴, 768px 이하는 지금 구간의 이름이 보이는 드롭다운 -->
+        {nav && (
+            <nav class={styles.nav} aria-label="주요 메뉴" data-nav>
+                <button
+                    class={styles.toggle}
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="header-menu"
+                    data-nav-toggle
+                >
+                    <span data-nav-label data-default={MENU_LABEL}>
+                        {MENU_LABEL}
+                    </span>
+                    <svg viewBox="0 0 14 14" aria-hidden="true">
+                        <path d="M2.5 5 7 9.5 11.5 5"></path>
+                    </svg>
+                </button>
+                <ul class={styles.menu} id="header-menu">
+                    {nav.map((item) => (
+                        <li>
+                            <a href={item.href}>{item.label}</a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
+        )}
     </div>
     <div class={styles.progress} data-progress></div>
 </header>
@@ -79,10 +111,72 @@ import styles from "./Header.module.css";
         header.dataset.tone = dark ? "dark" : "light";
     }
 
+    // 메뉴 강조: 헤더 바로 아래까지 올라온 마지막 구간을 지금 구간으로 봅니다.
+    const REACHED_PX = 96;
+
+    /** 메뉴를 준비하고, 스크롤할 때마다 부를 강조 함수를 돌려줍니다 */
+    function setupNav(nav: HTMLElement) {
+        const toggle = nav.querySelector<HTMLButtonElement>("[data-nav-toggle]")!;
+        const label = nav.querySelector<HTMLElement>("[data-nav-label]")!;
+        const sections = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].flatMap((link) => {
+            const target = document.getElementById(link.hash.slice(1));
+            return target ? [{ link, target }] : [];
+        });
+
+        function markSection(max: number) {
+            const line = header.offsetHeight + REACHED_PX;
+            // 맨 아래에서는 마지막 구간이 헤더까지 올라오지 못해도 마지막 구간으로 봅니다
+            const active =
+                max > 0 && scrollY >= max - 2
+                    ? sections[sections.length - 1]
+                    : sections.findLast(({ target }) => target.getBoundingClientRect().top <= line);
+            for (const section of sections) {
+                if (section === active) {
+                    section.link.setAttribute("aria-current", "location");
+                } else {
+                    section.link.removeAttribute("aria-current");
+                }
+            }
+            label.textContent = active?.link.textContent?.trim() ?? label.dataset.default!;
+            toggle.toggleAttribute("data-active", Boolean(active));
+        }
+
+        // 좁은 화면의 드롭다운
+        const setOpen = (open: boolean) => toggle.setAttribute("aria-expanded", String(open));
+        toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+        nav.addEventListener("click", (event) => {
+            if ((event.target as Element).closest("a")) {
+                setOpen(false);
+            }
+        });
+        nav.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                setOpen(false);
+                toggle.focus();
+            }
+        });
+        document.addEventListener("pointerdown", (event) => {
+            if (!nav.contains(event.target as Node)) {
+                setOpen(false);
+            }
+        });
+        nav.addEventListener("focusout", (event) => {
+            if (event.relatedTarget && !nav.contains(event.relatedTarget as Node)) {
+                setOpen(false);
+            }
+        });
+
+        return markSection;
+    }
+
+    const nav = header.querySelector<HTMLElement>("[data-nav]");
+    const markSection = nav && setupNav(nav);
+
     function onScroll() {
         const max = document.documentElement.scrollHeight - innerHeight;
         header.toggleAttribute("data-scrolled", scrollY > 20);
         paintHeader();
+        markSection?.(max);
         progress.style.width = `${max > 0 ? Math.min(1, scrollY / max) * 100 : 0}%`;
     }
 

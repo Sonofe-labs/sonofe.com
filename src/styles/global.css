@@ -201,6 +201,11 @@ canvas {
     padding-inline: var(--gutter);
 }
 
+/* 헤더 메뉴로 찾아온 위치가 헤더에 가려지지 않게 합니다. 구간(band)은 위 여백이 있어 뺍니다 */
+[id]:not([data-band]) {
+    scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
 /* ---------- 구간(band): 전체 폭 섹션 ---------- */
 .band {
     position: relative;

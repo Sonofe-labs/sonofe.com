@@ -72,7 +72,7 @@ src/assets/projects/secretary/
 - 화면 너비 기준은 태블릿 `max-width: 768px`, 휴대폰 `max-width: 425px` 두 개만 씁니다. 글자 크기와 간격도 이 기준마다 고정값이며 `global.css`의 `--text-*`, `--space-*`에서 바꿉니다.
 - 전체 폭 구간에는 `data-band`를 붙입니다. 헤더 배경색이 이 구간들의 배경을 읽어 스크롤 위치에 맞게 따라옵니다.
 - 한 구간의 끝 색은 다음 구간의 시작 색과 같아야 이음매가 보이지 않습니다. 마지막 밤바다 구간(`Horizon`)은 모든 페이지에 공통으로 붙고 `#2c2660`에서 시작합니다.
-- 홈의 문구는 `src/data/site.ts`, 프로젝트 목록은 `src/data/projects.ts`에서 바꿉니다.
+- 헤더 메뉴는 `src/data/navigation.ts`, 홈의 문구는 `src/data/site.ts`, 프로젝트 목록은 `src/data/projects.ts`에서 바꿉니다.
 
 ## 폴더 구조
 

@@ -1,5 +1,6 @@
 ---
 import Stars from "../../../components/Stars.astro";
+import { sharePostNav } from "../../../data/navigation";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import type { PersonaPost } from "../../../lib/personas";
 import { getPersonaPosts, PERSONA_BOARD_PATH, toVoiceExamples } from "../../../lib/personas";
@@ -16,12 +17,12 @@ interface Props {
 const { post } = Astro.props;
 // secretary.ai가 읽는 파일 이름 그대로 받게 합니다
 const files = [
-    { name: "persona.md", title: "페르소나", text: post.persona },
-    { name: "voice_examples.md", title: "대사 예시", text: toVoiceExamples(post) },
+    { id: "persona", name: "persona.md", title: "페르소나", text: post.persona },
+    { id: "voice", name: "voice_examples.md", title: "대사 예시", text: toVoiceExamples(post) },
 ];
 ---
 
-<BaseLayout closing={false} title={`${post.title} · 공유 게시판`} description={post.summary}>
+<BaseLayout nav={sharePostNav} closing={false} title={`${post.title} · 공유 게시판`} description={post.summary}>
     <section class={`band band-sunset ${styles.intro}`} data-band>
         <div class="container">
             <a class={styles.back} href={PERSONA_BOARD_PATH}>
@@ -50,7 +51,7 @@ const files = [
             <article class={styles.card}>
                 <p class={styles.notice}>화면을 보여 드리기 위한 예시 글이에요.</p>
                 {files.map((file) => (
-                    <section class={styles.file} data-file={file.name}>
+                    <section class={styles.file} id={file.id} data-file={file.name}>
                         <div class={styles.fileHead}>
                             <h2>{file.title}</h2>
                             <div class={styles.actions}>

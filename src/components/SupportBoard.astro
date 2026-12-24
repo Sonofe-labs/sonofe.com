@@ -7,12 +7,14 @@ import styles from "./SupportBoard.module.css";
 interface Props {
     /** 구간 라벨 번호 */
     number: string;
+    /** 헤더 메뉴가 찾아갈 위치 */
+    id?: string;
 }
 
-const { number } = Astro.props;
+const { number, id } = Astro.props;
 ---
 
-<div class={styles.support}>
+<div class={styles.support} id={id}>
     <div class="band-head reveal">
         <span class="label">
             <span>
