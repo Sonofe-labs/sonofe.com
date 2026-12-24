@@ -47,7 +47,7 @@
 .body p {
     margin-top: 16px;
     color: #fff;
-    font-size: 17px;
+    font-size: var(--text-lead);
     font-weight: 550;
 }
 
@@ -246,7 +246,7 @@
     }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 768px) {
     .pier {
         width: 44px;
     }

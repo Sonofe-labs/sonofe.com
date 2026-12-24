@@ -5,7 +5,7 @@
 
 .title {
     margin-top: 14px;
-    font-size: clamp(36px, 4.6vw, 56px);
+    font-size: var(--text-h2);
     font-weight: 780;
     letter-spacing: -0.04em;
     line-height: 1.15;
@@ -28,13 +28,13 @@
     border-radius: 24px;
     background: var(--card);
     box-shadow: var(--shadow);
-    font-size: 15.5px;
+    font-size: var(--text-body);
     line-height: 1.9;
 }
 
 .card :global(h2) {
     margin: 32px 0 10px;
-    font-size: 21px;
+    font-size: var(--text-h3);
     letter-spacing: -0.02em;
 }
 
@@ -46,7 +46,7 @@
     margin-top: 10px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 768px) {
     .intro:global(.band) {
         padding-top: calc(var(--header-h) + 38px);
         padding-bottom: 40px;
@@ -58,5 +58,12 @@
 
     .card {
         padding: 26px 22px;
+    }
+}
+
+@media (max-width: 425px) {
+    .card {
+        padding: 20px 16px;
+        border-radius: 18px;
     }
 }

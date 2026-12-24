@@ -48,7 +48,7 @@
     stroke-linejoin: round;
 }
 
-@media (width <= 639px) {
+@media (max-width: 425px) {
     .button {
         right: 16px;
         bottom: 16px;
