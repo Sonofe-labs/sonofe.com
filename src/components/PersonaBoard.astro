@@ -16,8 +16,11 @@ const posts = getPersonaPosts();
             <h3>
                 최근 페르소나 <span class={styles.sample}>예시</span>
             </h3>
-            <a class="pill pill-line" href={PERSONA_BOARD_PATH}>
-                전체 {posts.length}개 보기
+            <a class={`pill pill-line ${styles.more}`} href={PERSONA_BOARD_PATH}>
+                <span>더보기</span>
+                <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true">
+                    <path d="M1 7h12M8 2l5 5-5 5"></path>
+                </svg>
             </a>
         </div>
         <PersonaList posts={posts.slice(0, RECENT_COUNT)} dark />

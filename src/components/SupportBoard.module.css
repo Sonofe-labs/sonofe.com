@@ -1,4 +1,4 @@
-/* 버그 제보·문의 두 칸. 글이 길어지면 칸이 그만큼 늘어납니다. */
+/* 버그 제보·문의 두 칸. 위아래로 쌓습니다. 글이 길어지면 칸이 그만큼 늘어납니다. */
 .support {
     display: flex;
     flex: 1;
@@ -9,14 +9,13 @@
 .panels {
     display: grid;
     flex: 1;
-    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
 }
 
 .panel {
     display: flex;
     flex-direction: column;
-    min-height: 480px;
+    min-height: 320px;
     padding: 28px 30px;
     border-radius: 24px;
     background: rgba(28, 22, 66, 0.34);
@@ -34,7 +33,7 @@
 
 .panel h3 {
     margin-top: 8px;
-    font-size: 24px;
+    font-size: var(--text-h3);
     font-weight: 740;
     letter-spacing: -0.02em;
 }
@@ -44,17 +43,24 @@
     flex: 1;
     place-items: center;
     color: var(--muted-d);
-    font-size: 17px;
+    font-size: var(--text-lead);
     font-weight: 550;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 768px) {
+    .panel {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 425px) {
     .panels {
-        grid-template-columns: 1fr;
+        gap: 14px;
     }
 
     .panel {
-        min-height: 320px;
-        padding: 22px;
+        min-height: 240px;
+        padding: 18px 16px;
+        border-radius: 18px;
     }
 }
